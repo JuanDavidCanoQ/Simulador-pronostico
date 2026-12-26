@@ -4,6 +4,8 @@
 
 **En línea:** https://simulador-pronostico.vercel.app
 
+![Simulador en un portátil y un teléfono](imagenes/app/lamina-oscuro-es.webp)
+
 - **Cuatro métodos:** repetir el año anterior, el año anterior con el ritmo actual, Holt-Winters amortiguado y el promedio de los dos últimos.
 - **Prueba:** esconde 12 meses, los pronostica solo con los anteriores y mide cuánto falló cada método.
 - **Presupuesto:** muestra el pronóstico con su rango y permite ajustarlo por meta de crecimiento o mes a mes.
@@ -11,7 +13,7 @@
 - **Salida:** Excel con fórmulas y CSV. Español e inglés.
 - Los ejemplos usan **datos sintéticos**, inventados desde cero.
 
-Un solo archivo `index.html` con HTML, CSS y JavaScript, sin frameworks.
+`index.html` presenta la herramienta y `app/index.html` es la aplicación. HTML, CSS y JavaScript, sin frameworks.
 
 **EN** · Web tool that goes from monthly sales history to the annual budget, with the error of each method in plain sight.
 
@@ -24,6 +26,6 @@ Un solo archivo `index.html` con HTML, CSS y JavaScript, sin frameworks.
 - **Output:** Excel with formulas, and CSV. Spanish and English.
 - The examples use **synthetic data**, made up from scratch.
 
-A single `index.html` file with HTML, CSS and JavaScript, no frameworks.
+`index.html` introduces the tool and `app/index.html` is the app. HTML, CSS and JavaScript, no frameworks.
 
 © Juan David Cano · Todos los derechos reservados · All rights reserved

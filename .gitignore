@@ -7,3 +7,11 @@
 !/index.html
 !/og-image.png
 !/vercel.json
+!/app/
+/app/*
+!/app/index.html
+!/imagenes/
+/imagenes/*
+!/imagenes/app/
+/imagenes/app/*
+!/imagenes/app/*.webp

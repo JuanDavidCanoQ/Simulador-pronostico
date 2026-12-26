@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-es="Simulador de pronóstico y presupuesto | Juan David Cano" data-en="Forecast and budget simulator | Juan David Cano">Simulador de pronóstico y presupuesto | Juan David Cano</title>
+<meta name="description" content="Prueba cuatro métodos de pronóstico con tus ventas mensuales o con datos sintéticos y arma un presupuesto con su rango." data-en="Test four forecasting methods on your monthly sales or on synthetic data and build a budget with its range.">
+<meta name="author" content="Juan David Cano">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://simulador-pronostico.vercel.app/app/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://simulador-pronostico.vercel.app/app/"><meta property="og:title" content="Simulador de pronóstico y presupuesto · Juan David Cano"><meta property="og:description" content="Del historial de ventas al presupuesto del año, con su rango. Ejemplos con datos sintéticos.">
+<meta property="og:image" content="https://simulador-pronostico.vercel.app/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B1120">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 36 36%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%238FA8FF%22/%3E%3Cstop offset=%221%22 stop-color=%22%237FD4F2%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2236%22 height=%2236%22 rx=%2212%22 fill=%22url(%23g)%22/%3E%3Cg transform=%22translate(6 6)%22 color=%22%230B1120%22%3E%3Cg fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4.500 18 9 12.500l3.200 3%22/%3E%3Cpath d=%22M14 13.300l.6-.8M16 10.800l.6-.8%22/%3E%3Ccircle cx=%2218.300%22 cy=%225.700%22 r=%222.300%22 fill=%22currentColor%22 stroke=%22none%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== JDC-BASE v1 · INICIO · copiar idéntico desde el sistema de diseño; no editar en la página ===== */
+/* v1.1 (2026-11-21): contraste AA en tema claro (tokens X-text, --link), texto oscuro sobre degradado, sección activa en la barra */
+/* v1.2 (2026-12-24): Inicio, migas, anterior/siguiente, enlace externo, saltar al contenido, tarjeta de alto igual, pie común y 404 */
+/* v1.3 (2026-12-24): presentación, texto de tarjetas, etiquetas, estados, cifras, tablas, capturas y ventanas se definen aquí, no en cada página */
+/* Letra provisional con las medidas de Manrope: mientras carga la fuente, los renglones no cambian y la página no salta */
+@font-face{font-family:'Manrope respaldo';font-weight:400 500;src:local('Arial'),local('Liberation Sans');size-adjust:103.4%;ascent-override:103%;descent-override:29%;line-gap-override:0%}
+@font-face{font-family:'Manrope respaldo';font-weight:600 700;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold');size-adjust:100.2%;ascent-override:106.4%;descent-override:29.9%;line-gap-override:0%}
+@font-face{font-family:'Manrope respaldo';font-weight:800;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold');size-adjust:102.8%;ascent-override:103.7%;descent-override:29.2%;line-gap-override:0%}
+@font-face{font-family:'Manrope respaldo Android';font-weight:400 500;src:local('Roboto'),local('Roboto Regular');size-adjust:103.3%;ascent-override:103.2%;descent-override:29%;line-gap-override:0%}
+@font-face{font-family:'Manrope respaldo Android';font-weight:600 800;src:local('Roboto Bold'),local('Roboto-Bold');size-adjust:107.4%;ascent-override:99.3%;descent-override:27.9%;line-gap-override:0%}
+@font-face{font-family:'JetBrains Mono respaldo';font-weight:400 800;src:local('Courier New'),local('Roboto Mono'),local('Liberation Mono');ascent-override:102%;descent-override:30%;line-gap-override:0%}
+:root{
+  --ink:#F4F6FB; --panel:#FFFFFF; --panel-2:#EEF2F9;
+  --line:#E1E7F0; --line-strong:#C7D1E0;
+  --text:#1B2233; --text-dim:#5A6478; --text-faint:#626B7E;
+  --grad-a:#6E8CF5; --grad-b:#5FC1E8;
+  --grad:linear-gradient(135deg,var(--grad-a),var(--grad-b));
+  --orange:#DD6B20; --orange-fill:#F2994A;
+  --mint:#0F9D6E; --mint-soft:#E1F5EC;
+  --violet:#7C6CF0; --rose:#E2649B; --cyan:#2BB3D6; --gold:#D9A227;
+  --red:#D6432E;
+  --on-grad:#0B1120;
+  /* Texto en color (v1.1): texto pequeño usa X-text; rellenos, barras y bordes usan el token base */
+  --gold-text:#856000; --mint-text:#0A7350; --cyan-text:#0B7490; --orange-text:#A94F10; --orange-fill-text:#A94F10;
+  --rose-text:#B8336E; --red-text:#B7351F; --violet-text:#5B4BD6; --grad-a-text:#4560CF; --link:#4560CF;
+  --nav-bg:rgba(244,246,251,0.86);
+  --shadow:0 1px 2px rgba(27,34,51,.05),0 10px 28px rgba(70,110,220,.08);
+  --shadow-hover:0 4px 14px rgba(27,34,51,.08),0 18px 40px rgba(70,110,220,.14);
+  --shadow-accent:0 6px 18px rgba(70,110,220,.25);
+  --shadow-pop:0 20px 60px rgba(0,0,0,.5);
+  --scrim:rgba(5,9,18,.8);
+  --mono:'JetBrains Mono','JetBrains Mono respaldo',monospace; --sans:'Manrope','Manrope respaldo','Manrope respaldo Android',sans-serif;
+  /* Escala de tipografía (únicos tamaños permitidos) */
+  --fs-label:11px; --fs-small:12.5px; --fs-ui:13.5px; --fs-body:15px;
+  --fs-lead:17px; --fs-h3:15.5px; --fs-h2:20px; --fs-display:30px;
+  --fs-h1:clamp(30px,3.6vw,40px);
+  /* Radios (únicos permitidos, además de 50% para círculos) */
+  --r-xs:2px; --r-sm:8px; --r-md:14px; --r-lg:20px; --r-pill:999px;
+  /* Medidas de la estructura */
+  --nav-h:64px; --band-h:52px; --band-gap:10px; --maxw:1180px; --gutter:24px;
+}
+body.theme-dark{
+  --ink:#0B1120; --panel:#131C2E; --panel-2:#1A2438;
+  --line:#25324A; --line-strong:#374863;
+  --text:#E8EDF7; --text-dim:#A7B2C7; --text-faint:#7C8AA3;
+  --grad-a:#8FA8FF; --grad-b:#7FD4F2;
+  --orange:#F2994A; --orange-fill:#F2994A;
+  --mint:#34D399; --mint-soft:#173327;
+  --violet:#A78BFA; --rose:#F48FB6; --cyan:#5FD5F0; --gold:#F0C05A;
+  --red:#F17161;
+  --gold-text:#F0C05A; --mint-text:#34D399; --cyan-text:#5FD5F0; --orange-text:#F2994A; --orange-fill-text:#F2994A;
+  --rose-text:#F48FB6; --red-text:#F17161; --violet-text:#A78BFA; --grad-a-text:#8FA8FF; --link:#8FA8FF;
+  --nav-bg:rgba(11,17,32,0.88);
+  --shadow:0 1px 2px rgba(0,0,0,.25),0 10px 28px rgba(0,0,0,.35);
+  --shadow-hover:0 4px 16px rgba(0,0,0,.32),0 20px 44px rgba(120,170,240,.18);
+}
+
+/* --- Base --- */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:calc(var(--nav-h) + var(--band-gap) + var(--band-h) + 12px)}
+html,body{margin:0;padding:0}
+:where(button,input,select,textarea){font-family:inherit;letter-spacing:inherit;color:inherit}
+:where(img){height:auto} /* las imágenes llevan width y height en el HTML: sin esto se deforman al encogerse */
+body{background:var(--ink);color:var(--text);font-family:var(--sans);font-size:var(--fs-body);line-height:1.6;
+  -webkit-font-smoothing:antialiased;min-height:100vh;position:relative;transition:background .25s ease,color .25s ease}
+:focus-visible{outline:2px solid var(--grad-a);outline-offset:2px}
+
+/* --- Fondo: difuminados + halo del cursor + partículas --- */
+body::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;background:
+  radial-gradient(620px circle at 12% 8%,color-mix(in srgb,var(--grad-a) 13%,transparent),transparent 62%),
+  radial-gradient(560px circle at 88% 18%,color-mix(in srgb,var(--grad-b) 11%,transparent),transparent 62%),
+  radial-gradient(520px circle at 70% 82%,color-mix(in srgb,var(--mint) 7%,transparent),transparent 60%),
+  radial-gradient(480px circle at 20% 92%,color-mix(in srgb,var(--orange-fill) 6%,transparent),transparent 60%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--grad-b) 6%,transparent),transparent 70%)}
+.particles-bg{position:fixed;inset:0;z-index:-2;pointer-events:none}
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:300;transition:width .08s linear}
+
+/* --- Barra superior --- */
+.topnav{position:sticky;top:0;z-index:200;height:var(--nav-h);background:var(--nav-bg);
+  backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);
+  border-bottom:1px solid var(--line)}
+.topnav-inner{max-width:var(--maxw);height:100%;margin:0 auto;padding:0 var(--gutter);
+  display:flex;align-items:center;gap:18px}
+.brand-block{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);min-width:0}
+.brand-mark{width:32px;height:32px;position:relative;flex:none;display:flex;align-items:center;justify-content:center}
+.brand-mark .ring{position:absolute;inset:0;border-radius:50%;border:1px solid var(--line)}
+.brand-mark .core{width:11px;height:11px;border-radius:50%;background:var(--grad);
+  box-shadow:0 0 14px color-mix(in srgb,var(--grad-b) 60%,transparent)}
+.brand-mark .orbit{position:absolute;inset:0;animation:jdcOrbit 5.5s linear infinite}
+.brand-mark .orbit i{position:absolute;top:-2px;left:50%;margin-left:-2.5px;width:5px;height:5px;border-radius:50%;
+  background:var(--grad-b);box-shadow:0 0 8px var(--grad-b)}
+@keyframes jdcOrbit{to{transform:rotate(360deg)}}
+.brand-name{font-family:var(--mono);font-size:var(--fs-small);font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--link);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Botón Inicio: primero a la izquierda en toda página que no sea la portada */
+.nav-home{display:inline-flex;align-items:center;gap:6px;flex:none;padding:7px 14px;border:1px solid var(--line);
+  border-radius:var(--r-pill);background:var(--panel);color:var(--text);font-size:var(--fs-ui);font-weight:600;
+  text-decoration:none;white-space:nowrap;transition:border-color .15s ease,color .15s ease}
+.nav-home:hover{border-color:var(--grad-a);color:var(--link)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:14px}
+.nav-links{display:flex;align-items:center;gap:20px}
+.nav-links a{font-size:var(--fs-ui);font-weight:500;color:var(--text-dim);text-decoration:none;white-space:nowrap}
+.nav-links a{position:relative}
+.nav-links a:hover{color:var(--link)}
+/* Sección activa: la marca el script de sección activa de cada página */
+.nav-links a.active{color:var(--text);font-weight:700}
+.nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;border-radius:var(--r-xs);background:var(--grad)}
+.lang-toggle{display:flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:var(--r-pill);
+  background:var(--panel);flex-shrink:0}
+.lang-toggle button{font-family:var(--mono);font-size:var(--fs-label);font-weight:700;padding:6px 11px;border:none;
+  border-radius:var(--r-pill);background:none;color:var(--text-faint);cursor:pointer}
+.lang-toggle button.active{background:var(--grad);color:var(--on-grad)}
+.theme-toggle{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--text);
+  font-size:var(--fs-body);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.theme-toggle:hover{border-color:var(--grad-a)}
+.nav-burger{display:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel);
+  cursor:pointer;align-items:center;justify-content:center;flex-shrink:0;padding:0}
+.nav-burger span,.nav-burger span::before,.nav-burger span::after{display:block;width:16px;height:1.6px;background:var(--text);
+  border-radius:var(--r-xs);position:relative;transition:transform .2s ease,opacity .2s ease}
+.nav-burger span::before,.nav-burger span::after{content:"";position:absolute;left:0}
+.nav-burger span::before{top:-5px}.nav-burger span::after{top:5px}
+.nav-burger[aria-expanded="true"] span{background:transparent}
+.nav-burger[aria-expanded="true"] span::before{transform:translateY(5px) rotate(45deg)}
+.nav-burger[aria-expanded="true"] span::after{transform:translateY(-5px) rotate(-45deg)}
+
+/* --- Contenedor y barra de sección fija ---
+   Tarjeta separada de la barra superior por --band-gap; lo que pasa por ese espacio se ve difuminado
+   (::before = velo de ancho completo). El fondo de la tarjeta va en ::after para que los dos desenfoques
+   vean el contenido de atrás (un desenfoque dentro de otro no lo ve). */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter) 80px;position:relative;z-index:1}
+.sec-head{position:sticky;top:calc(var(--nav-h) + var(--band-gap));z-index:150;min-height:var(--band-h);
+  margin:0 0 18px;padding:0 18px;display:flex;align-items:center;gap:14px}
+.sec-head::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:var(--r-md);border:1px solid var(--line);
+  background:color-mix(in srgb,var(--panel) 94%,transparent);box-shadow:var(--shadow);
+  backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%)}
+.sec-head::before{content:"";position:absolute;z-index:-2;left:calc(50% - 50vw);right:calc(50% - 50vw);
+  bottom:100%;height:calc(var(--band-gap) + 1px);pointer-events:none;
+  background:color-mix(in srgb,var(--ink) 55%,transparent);
+  backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
+.sec-num{font-family:var(--mono);font-size:var(--fs-ui);font-weight:700;color:var(--sec-text,var(--link))}
+.sec-title{margin:0;font-size:var(--fs-h2);font-weight:800;line-height:1.25}
+.sec-kicker{font-family:var(--mono);font-size:var(--fs-label);letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint);
+  position:relative;padding-left:13px}
+.sec-kicker::before{content:"";position:absolute;left:0;top:1px;bottom:1px;width:3px;border-radius:var(--r-xs);background:var(--sec-accent,var(--grad-a))}
+.sec-intro{font-size:var(--fs-body);line-height:1.6;color:var(--text-dim);margin:0 0 18px;max-width:820px}
+
+/* --- Accesibilidad: saltar al contenido, texto solo para lector de pantalla, enlace externo --- */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:400;padding:10px 16px;border-radius:var(--r-pill);
+  background:var(--grad);color:var(--on-grad);font-size:var(--fs-ui);font-weight:700;text-decoration:none}
+.skip-link:focus{top:12px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ext-ic{margin-left:3px;opacity:.75}
+
+/* --- Migas de pan --- */
+.crumbs{padding-top:24px;font-size:var(--fs-small);color:var(--text-faint)}
+.crumbs ol{display:flex;gap:8px;margin:0;padding:0;list-style:none}
+.crumbs li{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.crumbs li:last-child{display:block;min-width:0;padding:4px 0;overflow:hidden;text-overflow:ellipsis}
+.crumbs li:last-child::before{margin-right:8px}
+.crumbs li + li::before{content:"›";color:var(--text-faint)}
+.crumbs a{color:var(--link);font-weight:600;text-decoration:none;padding:4px 0}
+.crumbs a:hover{text-decoration:underline}
+.crumbs + header{padding-top:32px}
+
+/* --- Presentación: etiqueta, título, entrada, chips y botones, en ese orden --- */
+.hero{padding:32px 0 30px}
+.eyebrow{display:block;margin:0;font:600 var(--fs-label)/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint)}
+.hero h1{margin:12px 0 14px;max-width:960px;font-size:var(--fs-h1);font-weight:800;line-height:1.12;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin:0;max-width:820px;font-size:var(--fs-lead);line-height:1.6;color:var(--text-dim)}
+.by{margin:18px 0 0;font-size:var(--fs-ui);color:var(--text-dim)}
+.by b{color:var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{padding:5px 12px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--panel);font:600 var(--fs-small)/1.6 var(--mono);color:var(--text-dim)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+section,.section-block{padding:40px 0 6px}
+
+/* --- Rejilla y tarjetas --- */
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-items:stretch}
+.c-3{grid-column:span 3}.c-4{grid-column:span 4}.c-5{grid-column:span 5}.c-6{grid-column:span 6}
+.c-7{grid-column:span 7}.c-8{grid-column:span 8}.c-12{grid-column:span 12}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);
+  padding:24px 26px;position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;
+  transition:transform .18s ease,box-shadow .18s ease}
+.panel:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+/* Brillo que sigue al cursor (la posición la pone jdc-nav.js) */
+.panel::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .45s ease;
+  background:radial-gradient(300px circle at var(--px,50%) var(--py,50%),color-mix(in srgb,var(--accent,var(--sec-accent,var(--grad-a))) 8%,transparent),transparent 72%)}
+.panel:hover::before{opacity:1}
+/* Texto dentro de tarjetas. :where = cualquier clase propia de la página puede ajustarlo */
+.panel :where(h3){margin:0 0 8px;font-size:var(--fs-h3);font-weight:700;line-height:1.35}
+.panel :where(p,li,dd){margin:0;font-size:var(--fs-body);color:var(--text-dim)}
+.panel :where(ul,ol){margin:0;padding-left:18px}
+.panel :where(li + li){margin-top:8px}
+.panel :where(p + p,p + ul,ul + p){margin-top:12px}
+/* Etiqueta de la tarjeta, nota al pie de un bloque y tarjeta de aviso */
+.rot{display:block;margin:0 0 10px;font:600 var(--fs-label)/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent-text,var(--text-faint))}
+.vnote{margin:14px 0 0;font-size:var(--fs-ui);line-height:1.6;color:var(--text-faint)}
+.nota{border-top:3px solid var(--sec-accent,var(--grad-a))}
+/* Estado: terminado o publicado (ok), en uso (uso), en desarrollo o demo (dev), alerta (alerta), datos inventados (sint); sin clase = planeado */
+.estado{display:inline-block;align-self:flex-start;padding:3px 10px;border:1px solid var(--line-strong);border-radius:var(--r-pill);white-space:nowrap;
+  font:600 var(--fs-label)/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--text-dim)}
+.estado.ok{color:var(--mint-text);border-color:color-mix(in srgb,var(--mint) 55%,transparent)}
+.estado.uso{color:var(--grad-a-text);border-color:color-mix(in srgb,var(--grad-a) 55%,transparent)}
+.estado.dev{color:var(--orange-fill-text);border-color:color-mix(in srgb,var(--orange-fill) 60%,transparent)}
+.estado.alerta{color:var(--red-text);border-color:color-mix(in srgb,var(--red) 60%,transparent)}
+.estado.sint{color:var(--text-faint);border-style:dashed}
+
+/* --- Cifras destacadas --- */
+.kpis{display:grid;grid-template-columns:repeat(var(--kpi-cols,4),1fr);gap:16px}
+.kpi{min-width:0;padding:18px 20px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel);box-shadow:var(--shadow)}
+.kpi b{display:block;margin-bottom:4px;font-size:var(--fs-h2);font-weight:800;line-height:1.25;letter-spacing:-.01em;color:var(--text)}
+.kpi span{display:block;font-size:var(--fs-small);line-height:1.45;color:var(--text-dim)}
+
+/* --- Tablas: siempre dentro de .tw, para que en celular se desplace la tabla y no la página --- */
+.tw{overflow-x:auto}
+table.vg{width:100%;border-collapse:collapse;font-size:var(--fs-ui)}
+table.vg th{padding:8px 10px;border-bottom:1px solid var(--line-strong);text-align:left;font:600 var(--fs-label)/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint)}
+table.vg td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--text-dim)}
+table.vg tr:last-child td{border-bottom:none}
+table.vg .num{text-align:right}
+table.vg td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--text)}
+table.vg.densa td{padding:6px 10px}
+
+/* --- Capturas: galería, imagen con pie y ampliación --- */
+.gal{display:grid;grid-template-columns:repeat(var(--gal-cols,2),1fr);gap:16px}
+.cap{margin:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--r-md);background:var(--panel);box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .18s ease}
+.cap:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.cap button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.cap button:focus-visible{outline-offset:-3px}
+.cap img{display:block;width:100%;border-bottom:1px solid var(--line)}
+.cap figcaption{padding:12px 16px 14px;font-size:var(--fs-ui);line-height:1.5;color:var(--text-dim)}
+.cap figcaption b{display:block;font-weight:700;color:var(--text)}
+.cap .n{margin-right:8px;font:700 var(--fs-label)/1.6 var(--mono);color:var(--sec-text,var(--link))}
+.ampliar{position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out;
+  background:var(--scrim);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ampliar.on{display:flex}
+.ampliar img{width:auto;max-width:min(1400px,100%);max-height:100%;border-radius:var(--r-sm);box-shadow:var(--shadow-pop)}
+
+/* --- Ventana sobre la página --- */
+.modal-back{position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;padding:20px;
+  background:var(--scrim);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.modal-back.open{display:flex}
+.modal{position:relative;width:100%;max-width:680px;max-height:86vh;overflow:auto;padding:26px 28px 24px;
+  border:1px solid var(--line);border-top:3px solid var(--accent,var(--sec-accent,var(--grad-a)));border-radius:var(--r-lg);background:var(--panel);box-shadow:var(--shadow-hover)}
+.modal-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;
+  background:var(--panel-2);color:var(--text-dim);font-size:var(--fs-ui);cursor:pointer}
+.modal-close:hover{color:var(--text);border-color:var(--grad-a)}
+.modal-title{margin:6px 40px 2px 0;font-size:var(--fs-h2);font-weight:800;line-height:1.25;color:var(--text)}
+.modal-foot{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+body.modal-open{overflow:hidden}
+
+/* Tarjeta del catálogo (caso, herramienta, informe, iniciativa): todas del mismo alto.
+   Título de 2 líneas y resumen de 3: el texto se escribe para caber; el recorte es solo respaldo. */
+.case-card{padding:0;display:flex;flex-direction:column}
+.case-thumb{position:relative;aspect-ratio:16/10;background:var(--panel-2);border-bottom:1px solid var(--line);overflow:hidden}
+.case-thumb svg,.case-thumb img{width:100%;height:100%;display:block;object-fit:cover}
+.case-num{position:absolute;top:10px;left:10px;z-index:2;padding:4px 9px;border:1px solid var(--line);border-radius:var(--r-sm);
+  background:color-mix(in srgb,var(--panel) 90%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  font-family:var(--mono);font-weight:700;font-size:var(--fs-ui);color:var(--text);box-shadow:var(--shadow)}
+.case-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.case-type{font-family:var(--mono);font-size:var(--fs-label);font-weight:600;line-height:1.4;color:var(--accent-text,var(--link));
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.case-card .case-title{margin:0;font-size:var(--fs-h3);font-weight:700;line-height:1.3;color:var(--text);min-height:2.6em;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.case-card .case-desc{margin:0 0 10px;font-size:var(--fs-small);line-height:1.55;color:var(--text-dim);min-height:4.65em;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.case-actions{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
+.case-actions > *{white-space:nowrap}
+.case-link{display:inline-flex;align-items:center;gap:4px;padding:6px 0;font-size:var(--fs-small);font-weight:700;
+  color:var(--link);text-decoration:none}
+.case-link:hover{text-decoration:underline}
+.case-link-soon{color:var(--text-faint);cursor:default}
+.case-link-soon:hover{text-decoration:none}
+.case-more{padding:6px 12px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--panel-2);
+  font-family:var(--sans);font-size:var(--fs-small);font-weight:600;color:var(--text-dim);cursor:pointer;
+  transition:border-color .18s ease,color .18s ease}
+.case-more:hover,.case-more:focus-visible{color:var(--text);border-color:var(--line-strong)}
+
+/* --- Pieza anterior y siguiente --- */
+.piece-nav{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:56px}
+.piece-nav a{display:flex;flex-direction:column;gap:4px;padding:16px 20px;border:1px solid var(--line);border-radius:var(--r-md);
+  background:var(--panel);box-shadow:var(--shadow);color:var(--text);text-decoration:none;transition:border-color .15s ease}
+.piece-nav a:hover{border-color:var(--grad-a)}
+.piece-nav .next{text-align:right;align-items:flex-end}
+.piece-nav small{font-family:var(--mono);font-size:var(--fs-label);letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint)}
+.piece-nav b{font-size:var(--fs-h3);font-weight:700;line-height:1.35}
+
+/* --- Botones: una sola medida --- */
+.btn{font-family:var(--sans);font-size:var(--fs-ui);font-weight:600;padding:10px 18px;border-radius:var(--r-pill);
+  border:1px solid var(--line);background:var(--panel-2);color:var(--text);cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:border-color .15s ease,transform .15s ease,filter .15s ease}
+.btn:hover{border-color:var(--grad-a);color:var(--link);transform:translateY(-1px)}
+.btn.primary{background:var(--grad);border-color:transparent;color:var(--on-grad);box-shadow:var(--shadow-accent)}
+.btn.primary:hover{color:var(--on-grad);filter:brightness(1.07)}
+
+/* --- Pie --- */
+.site-foot{position:relative;z-index:1;border-top:1px solid var(--line);padding:28px var(--gutter);text-align:center;
+  font-size:var(--fs-small);color:var(--text-faint)}
+.site-foot a{color:var(--link);font-weight:700;text-decoration:none}
+.foot-in{max-width:calc(var(--maxw) - 2*var(--gutter));margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px 28px;flex-wrap:wrap;text-align:left}
+.foot-who b{display:block;font-size:var(--fs-ui);color:var(--text)}
+.foot-who > span{display:block}
+.foot-links{display:flex;flex-wrap:wrap;gap:4px 22px}
+.foot-links a{display:inline-flex;align-items:center;padding:6px 0;font-weight:600;color:var(--text-dim)}
+.foot-links a:hover{color:var(--link)}
+
+/* --- Página 404 --- */
+.e404{min-height:calc(100vh - var(--nav-h) - 190px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:16px}
+.e404 .num{font-family:var(--mono);font-size:var(--fs-ui);font-weight:700;color:var(--link)}
+.e404 h1{margin:0;font-size:var(--fs-h1);font-weight:800;line-height:1.12;letter-spacing:-.01em}
+.e404 p{margin:0;max-width:560px;color:var(--text-dim)}
+
+/* --- Aparición al hacer scroll --- */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* --- Tableta: las tarjetas de catálogo pasan de 4 a 2 por fila y la barra se aprieta --- */
+@media (max-width:1080px){
+  .c-3{grid-column:span 6}
+  .nav-home + .brand-block .brand-name{display:none}
+  .nav-links{gap:14px}
+  .kpis{grid-template-columns:repeat(var(--kpi-cols-md,2),1fr)}
+}
+
+/* --- Menú plegado: desde aquí los enlaces de la barra ya no caben en una línea --- */
+@media (max-width:860px){
+  .nav-burger{display:flex}
+  .nav-links{display:none;position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;
+    background:var(--panel);box-shadow:var(--shadow);
+    border-bottom:1px solid var(--line);padding:8px var(--gutter) 16px}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:13px 4px;border-bottom:1px solid var(--line);font-size:var(--fs-ui)}
+  .nav-links a:last-child{border-bottom:none}
+  .nav-links a.active{color:var(--link)}
+  .nav-links a.active::after{left:-4px;right:auto;top:13px;bottom:13px;width:3px;height:auto}
+}
+
+/* --- Celular --- */
+@media (max-width:760px){
+  :root{--gutter:16px}
+  .nav-right{gap:10px}
+  .c-3,.c-4,.c-5,.c-6,.c-7,.c-8{grid-column:span 12}
+  .sec-title{font-size:var(--fs-lead)}
+  .gal{grid-template-columns:1fr}
+  .topnav-inner{gap:12px}
+  .foot-in{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:520px){
+  .brand-name{display:none}
+  .piece-nav{grid-template-columns:1fr}
+  .piece-nav .next{text-align:left;align-items:flex-start}
+}
+@media (max-width:360px){ .nav-home + .brand-block{display:none} }
+
+/* --- Movimiento reducido --- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .brand-mark .orbit{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  .panel,.panel::before,.cap,.btn,.nav-home,.case-more,.piece-nav a{transition:none}
+}
+
+/* --- Impresión: la navegación no se imprime --- */
+/* Impresión y «Guardar como PDF»: todo el contenido visible, sin controles ni sombras. El tema claro lo pone js/jdc-nav.js */
+@media print{
+  .skip-link,.crumbs,.piece-nav,.nav-home,.topnav,.particles-bg,.scroll-progress,.btn,.ampliar,.modal-back,
+  body::before,body::after,.sec-head::before,.sec-head::after,.panel::before{display:none!important}
+  html,body{background:none!important}
+  main{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  *,*::before,*::after{box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  .reveal{opacity:1!important;transform:none!important}
+  .hero h1 em{background:none!important;color:var(--grad-a-text)!important}
+  .sec-head{position:static!important}
+  h1,h2,h3,.sec-head{break-after:avoid}
+  figure,img,svg,tr,.kpi,.panel{break-inside:avoid}
+  .tw,.gal{overflow:visible!important}
+  .gal{flex-wrap:wrap!important}
+  main svg,main table{min-width:0!important;max-width:100%!important}
+}
+/* ===== JDC-BASE v1 · FIN ===== */
+/* ===== JDC componentes v1.3 · solo para páginas con gráficos; va después del bloque base (lo demás ya está en la base) ===== */
+.gr-w{position:relative;margin-top:14px}
+.gr{width:100%;height:auto;display:block}
+.ley{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font:600 var(--fs-label)/1.6 var(--mono);color:var(--text-dim)}
+.ley i{display:inline-block;width:14px;height:3px;border-radius:var(--r-xs);margin-right:6px;vertical-align:middle}
+.gr-tip{position:absolute;top:0;left:0;pointer-events:none;opacity:0;padding:8px 12px;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--panel-2);box-shadow:var(--shadow);font-size:var(--fs-small);color:var(--text);white-space:nowrap}
+.gr-tabla{margin-top:14px;font-size:var(--fs-ui);color:var(--text-dim)}
+.gr-tabla summary{cursor:pointer;color:var(--link);font-weight:600}
+/* JDC-EXCEPCION: texto de gráficos SVG (la geometría depende de estos tamaños) */
+.gr text{font:500 11px var(--mono);fill:var(--text-faint)}
+/* JDC-EXCEPCION FIN */
+/* ===== JDC-APP v2 · INICIO · diseño común de las aplicaciones; no editar en la página ===== */
+/* Va después de JDC-BASE y de jdc-componentes. Solo actúa dentro de <body class="app">: las páginas del portafolio no cambian.
+   Colores y letra: los del portafolio. Aquí solo se agregan el acento sólido, los colores de los gráficos (validados para daltonismo en claro y oscuro) y la escala de tamaños.
+   Escala: 12 rótulos · 13 tablas y controles · 14 lectura · 16 títulos de tarjeta y respuesta · 22 título de la vista · 28 cifras. Espacios: 4 · 8 · 12 · 16 · 20 · 28. Guía: APLICACIONES.md */
+body.app{
+  color-scheme:light;
+  --ac:#4560CF; --ac-suave:#E6EBFB; --on-ac:#FFFFFF; --marca:linear-gradient(135deg,#8FA8FF,#7FD4F2); --on-marca:#0B1120;
+  --grad-a:#4560CF; --grad-b:#4560CF; --grad:var(--ac); --on-grad:var(--on-ac);
+  --s2:#C27A0E; --s3:#8E3F8F; --s4:#12A08C; --s0:#97A3B8;
+  --mint:#12865C; --red:#D6432E; --orange-fill:#D97A26;
+  --shadow:0 1px 2px rgba(27,34,51,.04); --shadow-hover:0 6px 20px rgba(27,34,51,.08); --shadow-accent:none; --shadow-pop:0 24px 70px rgba(27,34,51,.28); --scrim:rgba(27,34,51,.32);
+  --mono:var(--sans);
+  --fs-label:12px; --fs-small:13px; --fs-ui:13px; --fs-body:14px; --fs-lead:16px; --fs-h3:16px; --fs-h2:16px; --fs-display:28px; --fs-h1:22px;
+  --r-xs:3px; --r-sm:8px; --r-md:12px; --r-lg:16px; --lado:236px;
+}
+body.app.theme-dark{
+  color-scheme:dark;
+  --ac:#8FA8FF; --ac-suave:#1E2B4D; --on-ac:#0B1120;
+  --grad-a:#6D88F2; --grad-b:#6D88F2; --s2:#C48A2C; --s3:#A95BB0; --s4:#1F9E8B; --s0:#66758F;
+  --mint:#2FBF8A; --red:#F17161; --orange-fill:#F2994A; --text-faint:#8794AC;
+  --shadow:none; --shadow-hover:0 8px 26px rgba(0,0,0,.35); --shadow-pop:0 24px 70px rgba(0,0,0,.6); --scrim:rgba(4,8,17,.62);
+}
+/* Marco: menú con nombres a la izquierda y la vista a la derecha */
+body.app{display:grid;grid-template-columns:var(--lado) minmax(0,1fr);min-height:100vh;background:var(--ink);font-size:var(--fs-body);line-height:1.5;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+body.app.plegado{--lado:72px}
+body.app::before,body.app::after,body.app .panel::before{content:none}
+body.app [hidden]{display:none!important}
+body.app .panel:hover{transform:none;box-shadow:var(--shadow)}
+.ic{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.ap-riel{position:sticky;top:0;z-index:20;display:flex;flex-direction:column;gap:16px;height:100vh;padding:20px 12px 14px;overflow:auto;scrollbar-width:none}
+.ap-marca{display:flex;align-items:center;gap:12px;padding:0 6px;min-width:0}
+.ap-logo{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:var(--r-md);background:var(--marca);color:var(--on-marca)}
+.ap-logo svg{width:24px;height:24px}
+.ap-marca b{display:block;font-size:var(--fs-body);font-weight:700;line-height:1.25;color:var(--text)}
+.ap-marca small{display:block;font-size:var(--fs-label);line-height:1.4;color:var(--text-faint)}
+.ap-busca{display:flex;flex:none;align-items:center;gap:10px;height:36px;padding:0 8px 0 10px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--panel);font:500 var(--fs-ui)/1 var(--sans);color:var(--text-faint);cursor:pointer}
+.ap-busca:hover{border-color:var(--line-strong);color:var(--text)}
+.ap-busca kbd{margin-left:auto;padding:3px 6px;border-radius:var(--r-xs);background:var(--panel-2);font:600 var(--fs-label)/1 var(--sans);color:var(--text-faint)}
+.men{display:grid;gap:2px}
+.men > span{padding:0 10px 4px;font-size:var(--fs-label);font-weight:600;color:var(--text-faint)}
+.men a,.ap-fin :is(a,button){position:relative;display:flex;align-items:center;gap:12px;min-height:36px;padding:0 10px;border:0;border-radius:var(--r-sm);background:none;font:600 var(--fs-body)/1.25 var(--sans);text-align:left;text-decoration:none;color:var(--text-dim);cursor:pointer}
+.men a:hover,.ap-fin :is(a,button):hover{background:var(--panel-2);color:var(--text)}
+.men a[aria-current]{background:var(--ac-suave);color:var(--text)}
+.men a[aria-current] .ic{color:var(--ac)}
+.cuenta{min-width:20px;margin-left:auto;padding:0 6px;border-radius:var(--r-pill);background:var(--orange-text);font:700 var(--fs-label)/20px var(--sans);text-align:center;color:var(--panel)}
+.ap-fin{display:grid;gap:2px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.ap-fin :is(a,button){min-height:32px;font-size:var(--fs-ui)}
+.ap-barra{display:flex;flex-direction:column;gap:16px}
+@media (min-width:861px) and (max-height:820px){.ap-riel{gap:12px;padding-block:14px 10px}.ap-barra{gap:12px}.men a{min-height:33px}.ap-fin{padding-top:8px}.ap-fin :is(a,button){min-height:30px}}
+.ap-mas{display:none}
+body.plegado .ap-riel{padding-inline:14px}
+body.plegado :is(.ap-marca > span:last-child,.ap-busca :is(span,kbd),.men > span,.men a > span,.ap-fin :is(a,button) > span){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+body.plegado .ap-marca{padding:0 4px}
+body.plegado :is(.ap-busca,.men a,.ap-fin :is(a,button)){justify-content:center;padding:0}
+body.plegado #plegar .ic{transform:scaleX(-1)}
+body.plegado .cuenta{position:absolute;top:0;right:0}
+.ap-pag{display:flex;flex-direction:column;gap:16px;min-width:0;min-height:100vh;padding:20px 28px 14px 16px}
+.ap-cab{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 24px}
+.ap-tit{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.ap-cab h1{margin:0;font-size:var(--fs-h1);font-weight:800;line-height:1.3;letter-spacing:-.01em;color:var(--text)}
+.ap-cab h1:focus,body.app .modal-title:focus{outline:none}
+.ap-cab p{margin:0;font-size:var(--fs-body);color:var(--text-dim)}
+.ap-util{display:flex;align-items:center;gap:8px}
+.ap-util > :is(button,a){display:flex;align-items:center;justify-content:center;gap:8px;min-width:36px;height:36px;padding:0 9px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--panel);font:600 var(--fs-ui)/1 var(--sans);color:var(--text-dim);text-decoration:none;cursor:pointer}
+.ap-util > :is(button,a):hover{border-color:var(--line-strong);color:var(--text)}
+body.app .lang-toggle{gap:2px;height:36px;padding:3px;border-radius:var(--r-sm);background:var(--panel);backdrop-filter:none}
+body.app .lang-toggle button{height:28px;padding:0 9px;border-radius:var(--r-xs);font-size:var(--fs-label)}
+body.app .lang-toggle button.active{background:var(--panel-2);color:var(--text)}
+.ap-pie{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;margin-top:auto;padding-top:4px;font-size:var(--fs-label);color:var(--text-faint)}
+/* Filtros: un solo control partido en campos. El que está en uso se ve encendido */
+.ap-fil{display:flex;flex-wrap:wrap;align-self:flex-start;max-width:100%;border:1px solid var(--line);border-radius:var(--r-md);background:var(--panel)}
+.ap-fil .g{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 6px 0 14px;border-right:1px solid var(--line)}
+.ap-fil > :last-child,.ap-fil .g:has(+ .btn:disabled){border-right:0}
+.ap-fil .g:first-child{border-radius:var(--r-md) 0 0 var(--r-md)}
+.ap-fil :is(.g > span,label){font-size:var(--fs-ui);font-weight:500;color:var(--text-dim)}
+.ap-fil .g:has(.con-u){padding-right:14px}
+.ap-fil .con-u input{width:54px;text-align:center;appearance:textfield}
+.ap-fil .con-u input::-webkit-inner-spin-button{appearance:none;margin:0}
+.ap-fil .en{background:var(--ac-suave)}
+.ap-fil > .btn{height:40px;border:0;background:none;color:var(--text-dim)}
+.ap-fil > .btn:disabled{display:none}
+.ap-fil .fin{display:flex;align-items:center;padding:0 6px}
+body.app .ap-fil select{padding:6px 28px 6px 6px;border-color:transparent;background-color:transparent;font-weight:700}
+body.app .ap-fil .g:has(select:hover:not(:disabled)){background:var(--panel-2)}
+body.app .ap-fil input{padding:4px 6px;border-color:transparent;background:var(--panel-2);font-weight:700}
+.con-u{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-ui);color:var(--text-dim)}
+.con-u input{width:84px;text-align:right}
+.ap-ayu{margin:-8px 2px 0;font-size:var(--fs-ui);color:var(--text-faint)}
+.ap-fila{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.ap-fila .ap-ayu{margin:0}
+/* Cuerpo: una rejilla de 12 columnas con separación de 16 */
+.vista,.cont{display:flex;flex-direction:column;flex:1 1 auto;gap:16px;min-width:0}
+:is(.vista,.cont) > .grid{flex:1 1 auto}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0;min-height:0}
+.col > .crece{flex:1 1 auto}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+body.app .panel{display:flex;flex-direction:column;min-width:0;padding:18px 20px;border-radius:var(--r-lg);box-shadow:var(--shadow)}
+body.app .panel :where(p,li,dd){font-size:var(--fs-ui);line-height:1.5}
+.vista :is(h2,h3,h4){margin:0;font-size:var(--fs-h3);font-weight:700;line-height:1.4;color:var(--text)}
+.vista :is(h3,h4){font-size:var(--fs-body)}
+.sub,body.app .panel .sub{margin:2px 0 0;font-size:var(--fs-ui);line-height:1.5;color:var(--text-faint)}
+body.app .vnote{margin:8px 0 0;font-size:var(--fs-label);line-height:1.5;color:var(--text-faint)}
+/* Encabezado: el título cede espacio y salta de línea antes que el control. El control no empuja: todos los títulos de una fila quedan a la misma altura */
+.cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 16px}
+.cab > :first-child{flex:1 1 170px;min-width:0}
+.cab > .fila:last-child{margin-block:-7px}
+.cab > .fila > .case-more:last-child{margin-right:-10px}
+.cab.alto{align-items:flex-start}
+.fila{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.junto{display:flex;align-items:center;gap:8px;font-size:var(--fs-ui);color:var(--text-dim)}
+/* Respuesta: lo primero que se lee en cada vista. Dentro de una tarjeta va al pie, tras una línea */
+.lee{font-size:var(--fs-body);line-height:1.55;color:var(--text-dim)}
+.lee b{display:block;font-size:var(--fs-lead);font-weight:700;line-height:1.45;color:var(--text)}
+.lee p{margin:0;font-size:var(--fs-body)}
+.panel > .lee{margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.panel > :has(+ .lee){margin-bottom:12px}
+.panel > .lee b,.modal .lee b{font-size:var(--fs-body)}
+.panel > .lee p{font-size:var(--fs-ui)}
+/* Cifras: una sola tarjeta partida. Las que se pueden elegir cambian el gráfico de abajo */
+body.app .kpis{gap:1px;overflow:hidden;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--line)}
+body.app .kpi{display:flex;flex-direction:column;padding:16px 20px 18px;border:0;border-radius:0;background:var(--panel);box-shadow:none;font-family:inherit;text-align:left}
+body.app .kpi > span:first-child{font-size:var(--fs-ui);font-weight:600;color:var(--text-dim)}
+body.app .kpi b{margin:2px 0 4px;font-size:var(--fs-display);font-weight:700;line-height:1.25;white-space:nowrap}
+.dl,body.app .kpi .dl{font-size:var(--fs-ui);font-weight:700;color:var(--text-dim)}
+.dl i{font-style:normal}
+.dl small{font-size:var(--fs-ui);font-weight:500;color:var(--text-faint)}
+.sube,body.app .kpi .dl.sube,table.vg td .sube{color:var(--mint-text)}
+.cae,body.app .kpi .dl.cae,table.vg td .cae{color:var(--red-text)}
+body.app button.kpi{position:relative;cursor:pointer}
+body.app button.kpi:hover{background:color-mix(in srgb,var(--panel-2) 60%,var(--panel))}
+body.app button.kpi[aria-pressed=true]{background:var(--ac-suave)}
+button.kpi[aria-pressed=true]::after{content:'';position:absolute;inset:auto 20px 0;height:3px;border-radius:var(--r-xs) var(--r-xs) 0 0;background:var(--ac)}
+button.kpi:focus-visible{z-index:1;outline-offset:-3px}
+body.app button.kpi[aria-pressed=true] .dl small{color:var(--text-dim)}
+body.app .kpi b small{font-size:var(--fs-ui);font-weight:600;color:var(--text-faint)}
+/* Tarjeta principal: las cifras son la pestaña del gráfico que tienen debajo */
+body.app .heroe{padding:0;overflow:hidden}
+body.app .heroe .kpis{border:0;border-bottom:1px solid var(--line);border-radius:0}
+.cue{display:flex;flex-direction:column;flex:1;padding:16px 20px 18px}
+.medidor{position:relative;display:block;height:6px;margin:8px 0 6px;border-radius:var(--r-pill);background:var(--line)}
+.medidor i{position:absolute;inset:0 auto 0 0;border-radius:var(--r-pill);background:var(--mint)}
+.medidor.cerca i,.barra.cerca i{background:var(--orange-fill)}
+.medidor.lejos i,.barra.lejos i{background:var(--red)}
+.medidor u,.barra u{position:absolute;top:-3px;bottom:-3px;width:2px;border-radius:var(--r-xs);background:var(--text)}
+/* Tablas: títulos discretos, cifras a la derecha y fila que se enciende */
+body.app table.vg th{letter-spacing:0;text-transform:none;font:600 var(--fs-label)/1.4 var(--sans);color:var(--text-faint);white-space:nowrap}
+body.app table.vg thead th{padding:6px 10px 8px;border-bottom:1px solid var(--line);vertical-align:bottom}
+body.app table.vg th.num{text-align:right}
+body.app table.vg tbody :is(th,td){padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle;line-height:1.4}
+body.app table.vg tfoot :is(th,td){padding-inline:10px}
+body.app table.vg tbody th{font:600 var(--fs-ui)/1.4 var(--sans);color:var(--text)}
+body.app table.vg tbody tr:last-child > *{border-bottom:0}
+body.app table.vg tbody tr:hover > *{background:color-mix(in srgb,var(--panel-2) 55%,var(--panel))}
+body.app table.vg td.num{white-space:nowrap}
+body.app table.vg :is(th,td):first-child{padding-left:0}
+body.app table.vg :is(th,td):last-child{padding-right:0}
+body.app table.vg .tot > *{border-top:1px solid var(--line-strong);font-weight:700}
+.tw{min-width:0;margin-top:10px;overflow-x:auto}
+body.app table.junta :is(thead,tbody,tfoot) :is(th,td){padding-inline:5px}
+body.app table.junta th{white-space:normal}
+body.app table.sin-b .barra{display:none}
+body.app table.sin-b :is(thead,tbody,tfoot) :is(th,td){padding-inline:4px;font-size:var(--fs-label)}
+.desl table.vg :is(tbody th,thead th:first-child){position:sticky;left:0;z-index:1;background:var(--panel)}
+.tw.alta{overflow:auto;max-height:520px}
+.tw.alta thead th{position:sticky;top:0;z-index:2;background:var(--panel)}
+.barra{position:relative;display:inline-block;width:64px;height:6px;margin-right:10px;border-radius:var(--r-pill);background:var(--line);vertical-align:middle}
+.barra i{position:absolute;inset:0 auto 0 0;border-radius:var(--r-pill);background:var(--c,var(--grad-a))}
+.barra.ok i{background:var(--mint)}
+.punto{display:inline-block;width:8px;height:8px;margin-right:10px;border-radius:50%;background:var(--c,var(--grad-a))}
+/* Con punto de color, la segunda línea del nombre queda bajo el texto y no bajo el punto */
+body.app table.vg tbody th:has(> .punto){padding-left:18px;text-indent:-18px}
+.cero{position:relative;display:block;height:8px}
+.cero i{position:absolute;top:1px;height:6px;border-radius:var(--r-pill)}
+.cero .up{background:var(--mint)}
+.cero .dn{background:var(--red)}
+.cero .ne{background:var(--grad-a)}
+.cero b{position:absolute;top:-1px;bottom:-1px;width:1px;background:var(--line-strong)}
+body.app .estado{align-self:center;padding:2px 9px;font:600 var(--fs-label)/1.5 var(--sans);letter-spacing:0;text-transform:none}
+/* Campos y botones: 36 px de alto */
+body.app :is(select,textarea,input):where(:not([type=radio],[type=checkbox],[type=file])){max-width:100%;padding:7px 10px;border:1px solid var(--line);border-radius:var(--r-sm);background-color:var(--panel);font:500 var(--fs-ui)/1.5 var(--sans);color:var(--text)}
+body.app :is(select,textarea,input):where(:hover:not(:disabled)){border-color:var(--line-strong)}
+body.app select{padding-right:28px;appearance:none;text-overflow:ellipsis;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--text-faint) 50%),linear-gradient(-45deg,transparent 50%,var(--text-faint) 50%);background-position:right 15px top 50%,right 11px top 50%;background-size:4px 4px;background-repeat:no-repeat}
+body.app select option{background:var(--panel);color:var(--text)}
+body.app textarea{width:100%;resize:vertical}
+body.app :is(select,.btn,input):disabled{opacity:.5;cursor:not-allowed}
+/* Deslizador: un solo control en todas. Con --v se pinta la parte llena */
+body.app input[type=range]{width:100%;height:24px;margin:0;padding:0;border:0;background:none;appearance:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:var(--r-pill);background:linear-gradient(to right,var(--ac) var(--v,0%),var(--line-strong) var(--v,0%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:var(--r-pill);background:linear-gradient(to right,var(--ac) var(--v,0%),var(--line-strong) var(--v,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border:3px solid var(--panel);border-radius:50%;background:var(--ac);box-shadow:0 0 0 1px var(--line-strong)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border:3px solid var(--panel);border-radius:50%;background:var(--ac)}
+input[type=range]:disabled{opacity:.5;cursor:not-allowed}
+/* Aviso al pie: dice qué pasó y deja deshacerlo, en vez de preguntar antes */
+.aviso{position:fixed;left:50%;bottom:24px;z-index:60;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 32px);padding:10px 12px 10px 16px;border-radius:var(--r-md);background:var(--text);font-size:var(--fs-ui);font-weight:600;color:var(--ink);transform:translate(-50%,20px);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
+.aviso.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+.aviso button{padding:4px 10px;border:1px solid currentColor;border-radius:var(--r-sm);background:none;font:700 var(--fs-ui)/1.5 var(--sans);color:inherit;cursor:pointer}
+body.app .btn{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--panel);font-size:var(--fs-ui);line-height:1.5}
+body.app .btn:hover{transform:none;border-color:var(--line-strong);color:var(--text)}
+body.app .btn.primary{border-color:transparent;background:var(--ac);color:var(--on-ac)}
+body.app .btn.primary:hover{color:var(--on-ac)}
+body.app .case-more{padding:4px 10px;border-color:transparent;border-radius:var(--r-sm);background:none;font:600 var(--fs-ui)/1.5 var(--sans);color:var(--link)}
+body.app .case-more:hover{background:var(--ac-suave)}
+.enl{font-weight:600;white-space:nowrap;color:var(--link)}
+.seg{display:inline-flex;gap:2px;padding:3px;border-radius:var(--r-sm);background:var(--panel-2)}
+.seg label{position:relative;padding:4px 12px;border-radius:var(--r-xs);font-size:var(--fs-ui);font-weight:600;line-height:1.5;color:var(--text-dim);cursor:pointer}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label:has(input:checked){background:var(--panel);box-shadow:var(--shadow);color:var(--text)}
+.seg label:has(input:focus-visible){outline:2px solid var(--grad-a);outline-offset:1px}
+/* Gráficos: ocupan el alto que deje la tarjeta */
+body.app .gr-w{flex:1 1 var(--alto,220px);min-height:var(--alto,220px);margin-top:12px}
+body.app .gr-w .gr{position:absolute;inset:0;height:100%;touch-action:pan-y}
+body.app .gr text{font:500 var(--fs-label) var(--sans);fill:var(--text-faint)}
+body.app .gr text:is(.va,.fi,.et){font-weight:700;fill:var(--text)}
+body.app .gr .toca{cursor:pointer}
+body.app .ley{gap:4px 16px;margin-top:8px;font:500 var(--fs-label)/1.5 var(--sans)}
+.ley i.ba{width:9px;height:9px}
+body.app .gr-tip{z-index:3;padding:10px 12px;border-color:var(--line);border-radius:var(--r-md);background:var(--panel);box-shadow:var(--shadow-hover);font-size:var(--fs-ui);line-height:1.6}
+body.app .gr-tabla{margin-top:12px;font-size:var(--fs-ui)}
+/* Filas que se tocan: nombre, barra y cifra. Llevan al detalle */
+.filas{display:grid;gap:2px;margin:10px -10px -6px;padding:0;list-style:none}
+body.app .panel .filas li{margin:0}
+.ir{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px;width:100%;padding:8px 10px;border:0;border-radius:var(--r-sm);background:none;font:500 var(--fs-ui)/1.45 var(--sans);text-align:left;text-decoration:none;color:var(--text-dim);cursor:pointer}
+.ir:hover{background:var(--panel-2)}
+.ir b{font-weight:600;color:var(--text)}
+.ir .der{text-align:right;white-space:nowrap}
+.ir > :is(.barra,.cero){grid-column:1/-1;width:100%;margin:4px 0 2px}
+.ir small{grid-column:1/-1;font-size:var(--fs-ui);color:var(--text-faint)}
+.sigue{align-self:flex-start;margin-top:16px}
+.vacio{margin:0;padding:28px;border:1px dashed var(--line-strong);border-radius:var(--r-lg);color:var(--text-dim)}
+.li{margin:8px 0 0;padding:0;list-style:none}
+.li li{margin:0;padding:7px 0;border-top:1px solid var(--line)}
+.met{position:relative;display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:8px 10px;border-radius:var(--r-sm);cursor:pointer}
+.met input{position:absolute;opacity:0;width:1px;height:1px}
+.met:hover{background:var(--panel-2)}
+.met:has(input:checked){background:var(--ac-suave)}
+.met:has(input:focus-visible){outline:2px solid var(--grad-a);outline-offset:1px}
+.met-n,.met-v{font-size:var(--fs-ui);font-weight:600;line-height:1.45}
+.met-v{white-space:nowrap;text-align:right}
+.met-v small{display:inline-block;min-width:60px;font-size:var(--fs-ui);font-weight:500;color:var(--text-dim)}
+.met .cero,.met-b{grid-column:1/-1}
+.met-b{height:6px;border-radius:var(--r-pill);background:var(--line)}
+.met-b i{display:block;height:100%;border-radius:var(--r-pill);background:var(--s0)}
+.met:has(input:checked) .met-b i{background:var(--grad-a)}
+.opc{display:block;cursor:pointer}
+:is(h2,h3) + * > .opc:first-child{margin-top:12px}
+.opc + .opc{margin-top:8px}
+.opc input{position:absolute;opacity:0;width:1px;height:1px}
+.opc > span{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-md)}
+.opc b{display:block;font-weight:700;color:var(--text)}
+.opc span span{display:block;font-size:var(--fs-ui);line-height:1.5;color:var(--text-dim)}
+.opc:hover > span{border-color:var(--line-strong)}
+.opc input:checked + span{border-color:var(--ac);background:var(--ac-suave)}
+.opc input:focus-visible + span{outline:2px solid var(--grad-a);outline-offset:2px}
+.reglas td{white-space:normal}
+.reglas .cta{color:var(--text)}
+/* Detalle: entra por la derecha y deja ver la vista */
+body.app .modal-back{justify-content:flex-end;padding:12px;backdrop-filter:none}
+body.app .modal{border-top:1px solid var(--line);max-width:620px;height:100%;max-height:none;padding:24px 26px;border-radius:var(--r-lg);background:var(--panel)}
+body.app .modal-title{margin-top:0;font-size:var(--fs-h1)}
+body.app .modal-close{border-radius:var(--r-sm)}
+.modal label{display:block;margin:12px 0 5px;font-size:var(--fs-ui);font-weight:600;color:var(--text-dim)}
+/* Buscador: Ctrl K desde cualquier parte */
+body.app .pal{align-items:flex-start;justify-content:center;padding-top:12vh}
+body.app .pal .modal{display:flex;flex-direction:column;max-width:600px;height:auto;max-height:64vh;padding:0;overflow:hidden}
+body.app .pal input{flex:none;width:100%;padding:16px 52px 16px 20px;border:0;border-bottom:1px solid var(--line);border-radius:0;font-size:var(--fs-lead);background:none}
+.pal input:focus-visible{outline:none}
+body.app .pal .modal-close{top:10px;right:12px;border:0;background:none}
+#palL{margin:0;padding:8px;overflow:auto;list-style:none}
+#palL li{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:var(--r-sm);font-size:var(--fs-body);font-weight:600;color:var(--text);cursor:pointer}
+#palL li small{margin-left:auto;font-size:var(--fs-label);font-weight:500;color:var(--text-faint)}
+#palL li[aria-selected=true]{background:var(--ac-suave)}
+#palL .ic{color:var(--text-faint)}
+#palN{margin:0;padding:18px 20px;font-size:var(--fs-ui);color:var(--text-dim)}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes ap-entra{from{opacity:0;transform:translateY(6px)}}
+  @keyframes ap-lado{from{opacity:0;transform:translateX(24px)}}
+  .vista.nueva > *{animation:ap-entra .32s cubic-bezier(.2,.7,.2,1) backwards}
+  .vista.nueva > :nth-child(2){animation-delay:.04s}
+  .vista.nueva > :nth-child(n+3){animation-delay:.08s}
+  body.app .modal-back.open .modal{animation:ap-lado .24s cubic-bezier(.2,.7,.2,1)}
+  body.app .pal.open .modal{animation-name:ap-entra}
+  .men a,.ir,.met,.ap-util button,body.app .kpi,.barra i,.medidor i{transition:background-color .15s,color .15s,width .35s}
+}
+@media (max-width:1500px){
+  body.app .kpi{padding-inline:16px}
+  .barra{width:48px}
+  body.app table.vg :is(thead,tbody,tfoot) :is(th,td){padding-inline:7px}
+}
+@media (max-width:1180px){
+  .ap-pag{padding-inline:12px 20px}
+  .ap-util button > span{display:none}
+  body.app .kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+  body.app .kpi b{font-size:var(--fs-h1)}
+  body.app .grid > :is([class^=c-],[class*=" c-"]){grid-column:1/-1}
+}
+/* Celular: el menú pasa abajo; marca y herramientas quedan arriba */
+@media (max-width:860px){
+  body.app,body.app.plegado{display:flex;flex-direction:column;padding-bottom:68px}
+  .ap-riel{display:contents}
+  .ap-marca{padding:12px 16px 0}
+  .ap-busca,.ap-fin,.men > span{display:none}
+  .ap-barra{position:fixed;inset:auto 0 0;z-index:20;display:flex;flex-direction:row;gap:0;justify-content:space-around;padding:6px 6px 8px;border-top:1px solid var(--line);background:var(--panel)}
+  .ap-barra .men{display:contents}
+  .ap-barra :is(.men a,.ap-mas){position:relative;display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:62px;min-height:0;padding:6px 4px;border:0;border-radius:var(--r-sm);background:none;font:600 var(--fs-label)/1.2 var(--sans);text-align:center;color:var(--text-dim);cursor:pointer;align-items:center}
+  .ap-barra .men a:not(.fijo){display:none}
+  .men a.fijo[aria-current],.ap-mas.act{background:var(--ac-suave);color:var(--text)}
+  .cuenta{position:absolute;top:0;right:10px;margin:0}
+  .aviso{bottom:84px;width:max-content}
+  .ap-pag{gap:14px;min-height:0;padding:12px 16px 14px}
+  .ap-cab{gap:12px}
+  .ap-util{width:100%}
+  .ap-util .solo-ancho{display:none}
+  .ap-util .lang-toggle{margin-left:auto}
+  .ap-fil{display:grid;grid-template-columns:1fr 1fr;align-self:stretch}
+  .ap-fil .g{flex-direction:column;align-items:stretch;gap:0;padding:8px 6px 4px 14px;border-bottom:1px solid var(--line)}
+  .ap-fila > .ap-fil{flex:1 1 100%}
+  /* Un campo por fila: para opciones de texto largo */
+  .ap-fil.una{grid-template-columns:1fr}
+  .ap-fil.una .g{border-right:0}
+  .ap-fil.una .g:last-child{border-bottom:0}
+  /* Con dos controles o más, el encabezado los pasa a su propia fila */
+  .cab > .fila:last-child:not(:has(> :only-child)){flex-basis:100%;margin-block:0 2px}
+  .cab .junto{flex:1 1 100%}
+  .cab .junto > :first-child{min-width:52px}
+  .cab .junto > select{flex:1}
+  .ap-fil .g:nth-child(odd):is(:last-child,:has(+ .btn:disabled)){grid-column:1/-1;border-bottom:0}
+  .ap-fil .g:nth-child(even){border-right:0}
+  .ap-fil .g:has(.seg){padding:10px 12px}
+  .ap-fil .seg{margin-top:6px}
+  .ap-fil .seg label{flex:1;padding-inline:4px;text-align:center}
+  .ap-fil .fin{padding:8px 12px}
+  body.app .ap-fil select{width:100%;padding-left:0}
+  body.app :is(select,textarea,input){font-size:var(--fs-lead)}
+  body.app .ap-fil :is(select,input){font-size:var(--fs-lead)}
+  body.app .kpis{grid-template-columns:1fr 1fr}
+  body.app .kpi{padding:12px 14px 14px}
+  body.app .kpi:last-child:nth-child(odd){grid-column:1/-1}
+  body.app .panel:not(.heroe){padding:16px}
+  .dos{grid-template-columns:1fr}
+  .dos > *{min-width:0}
+  body.app .modal-back{align-items:flex-end;padding:0}
+  body.app .modal{height:auto;max-height:88vh;border-radius:var(--r-lg) var(--r-lg) 0 0;padding:20px 18px 26px}
+  body.app .pal{align-items:flex-start;padding:12px}
+  body.app .pal .modal{border-radius:var(--r-lg)}
+  body.app .tw table.vg th{white-space:normal}
+  :where(.tw) tbody th{min-width:96px}
+  table.vg tbody th,table.vg thead th:first-child{position:sticky;left:0;z-index:1;background:var(--panel)}
+  .tw.alta thead th:first-child{z-index:3}
+  .reglas,.reglas tbody{display:block}
+  .reglas thead{display:none}
+  .reglas tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}
+  .reglas tr:last-child{border-bottom:0}
+  .reglas tbody :is(th,td){display:block;padding:2px 0;border:0}
+}
+@media (max-width:360px){.ap-fil,body.app .kpis{grid-template-columns:1fr}
+body.app .kpi{grid-column:auto!important}
+.ap-util{gap:5px}}
+.mas-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:16px}
+.mas-l a{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:var(--r-md);font-size:var(--fs-ui);font-weight:600;line-height:1.3;text-decoration:none;color:var(--text)}
+.mas-l a[aria-current]{border-color:var(--ac);background:var(--ac-suave)}
+@media print{body.app{display:block}.ap-riel,.ap-util,.ap-fil{display:none!important}}
+/* ===== JDC-APP v2 · FIN ===== */
+/* ===== Estilos propios de la aplicación ===== */
+/* Solo lo propio del simulador. El marco, las cifras, las tarjetas, los filtros y las tablas salen de jdc-app.css */
+#serieS{width:170px}
+#metodoS{width:270px}
+#metodos{display:grid;gap:4px;margin:12px -10px 0}
+.met-n em{display:inline-block;margin-right:6px;font-style:normal;font-weight:600;font-size:var(--fs-label);color:var(--mint-text);white-space:nowrap}
+#propios label:first-child{display:block;margin:16px 0 6px;font-size:var(--fs-ui);font-weight:600;color:var(--text)}
+#propios .fila{margin-top:8px}
+body.app .vnote.mal{color:var(--red-text)}
+body.app .vnote.bien{color:var(--mint-text)}
+.vnote:empty{display:none}
+.ley i.franja{background:var(--grad-a);opacity:.35}
+#ejemplos{margin-bottom:12px}
+label.btn:has(+ #archivo:focus-visible){outline:2px solid var(--grad-a);outline-offset:2px}
+.col.crece{gap:0;flex:1 1 auto}
+/* Un campo por ajuste: nombre y cifra en una línea, control deslizante debajo */
+.campo{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 12px;margin-top:20px}
+.campo label{font-size:var(--fs-ui);font-weight:600;color:var(--text)}
+.campo .con-u input{width:78px;font-weight:700}
+.campo input[type=range]{grid-column:1/-1}
+.tope{grid-column:1/-1;display:grid;grid-template-columns:3fr 5fr;margin-top:-8px;font-size:var(--fs-label);color:var(--text-faint)}
+.tope span:nth-child(2){grid-area:1/2;margin-left:-3px}
+.tope span:nth-child(3){grid-area:1/2;justify-self:end}
+body.app table.pres input{width:74px;padding:4px 8px;text-align:right}
+body.app table.pres tfoot :is(th,td){padding-block:10px;border-bottom:0;border-top:1px solid var(--line-strong);font:700 var(--fs-ui)/1.4 var(--sans);color:var(--text)}
+body.app table.pres b{color:var(--text)}
+@media (max-width:860px){#serieS,#metodoS{width:100%}
+.campo .con-u input{width:92px}
+/* En celular la tabla deja lo que se edita; el rango y el año anterior están en Pronóstico */
+table.pres :is(th,td):is(:nth-child(2),:nth-child(4)){display:none}
+table.pres tbody th{min-width:0}
+body.app table.pres input{width:64px;padding:4px 6px}}
+</style>
+</head>
+<body class="app theme-dark" data-tipo="app">
+<script id="jdc-pref">
+/* JDC preferencias v1.3 · va justo después de <body>: aplica idioma y tema antes de pintar */
+(function(d){var q=new URLSearchParams(location.search),l=q.get('lang'),t=q.get('theme');
+function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function s(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+if(l==='es'||l==='en')s('jdc-lang',l);
+if(t==='dark'||t==='light')s('jdc-theme',t);else t=g('jdc-theme');
+d.body.classList.toggle('theme-dark',t!=='light')})(document);
+</script>
+<a class="skip-link" href="#contenido" data-es="Saltar al contenido" data-en="Skip to content">Saltar al contenido</a>
+<nav class="ap-riel" id="menu" aria-label="Vistas" data-es-aria="Vistas" data-en-aria="Views"><div class="ap-marca"><span class="ap-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.500 18 9 12.500l3.200 3"/><path d="M14 13.300l.6-.8M16 10.800l.6-.8"/><circle cx="18.300" cy="5.700" r="2.300" fill="currentColor" stroke="none"/></g></svg></span><span><b data-es="Simulador" data-en="Simulator">Simulador</b><small data-es="Pronóstico y presupuesto" data-en="Forecast and budget">Pronóstico y presupuesto</small></span></div><button class="ap-busca" id="verPal" type="button" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><span data-es="Buscar" data-en="Search">Buscar</span><kbd aria-hidden="true">Ctrl K</kbd></button><div class="ap-barra"><div class="men"><a href="#vista-pronostico" data-v="pronostico" data-n-es="Pronóstico" data-n-en="Forecast" data-q-es="¿Cuánto se vendería en los próximos 12 meses?" data-q-en="How much would sell over the next 12 months?" class="fijo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-6 3.500 3.500M15 11.500l1-1.200M18 8l1-1.200M4 20.500h16"/></svg><span data-es="Pronóstico" data-en="Forecast">Pronóstico</span></a><a href="#vista-presupuesto" data-v="presupuesto" data-n-es="Presupuesto" data-n-en="Budget" data-q-es="¿Qué meta es posible y cuánto le pide a la empresa?" data-q-en="What target is possible, and how much does it ask of the company?" class="fijo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 12h.01"/></svg><span data-es="Presupuesto" data-en="Budget">Presupuesto</span></a><a href="#vista-metodos" data-v="metodos" data-n-es="Métodos" data-n-en="Methods" data-q-es="¿Qué método se equivoca menos con esta serie?" data-q-en="Which method is off by less on this series?" class="fijo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11h3.500v9M10.200 14V7h3.600v7M16.500 20V4H20v16M3 20h18"/></svg><span data-es="Métodos" data-en="Methods">Métodos</span></a></div><div class="men"><span data-es="Origen" data-en="Source">Origen</span><a href="#vista-datos" data-v="datos" data-n-es="Datos" data-n-en="Data" data-q-es="¿Con qué ventas se calcula?" data-q-en="What sales data is used?" class="fijo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7.500" ry="2.800"/><path d="M4.500 6v12c0 1.500 3.300 2.800 7.500 2.800s7.500-1.300 7.500-2.800V6M4.500 12c0 1.500 3.300 2.800 7.500 2.800s7.500-1.300 7.500-2.800"/></svg><span data-es="Datos" data-en="Data">Datos</span></a></div></div><div class="ap-fin"><a data-int href="../index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l-6 6 6 6M4 12h16"/></svg><span data-es="Volver a la página" data-en="Back to the page">Volver a la página</span></a><a class="ap-jdc" data-int href="https://jdc-portafolio.vercel.app"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="13" r="7.500"/><circle cx="11" cy="13" r="2.600" fill="currentColor"/><circle cx="19" cy="5.500" r="1.400" fill="currentColor"/></svg><span data-es="Inicio del portafolio" data-en="Portfolio home">Inicio del portafolio</span></a><button type="button" id="plegar" aria-expanded="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4.500" width="16" height="15" rx="2.500"/><path d="M9.500 4.500v15M16 9.500 13.500 12l2.500 2.500"/></svg><span data-es="Plegar el menú" data-en="Collapse menu">Plegar el menú</span></button></div></nav>
+<main class="ap-pag" id="contenido">
+<header class="ap-cab"><div><div class="ap-tit"><h1 id="vTit" tabindex="-1"></h1><span class="origen estado sint">Datos sintéticos</span></div><p id="vPreg"></p></div><div class="ap-util" role="group" aria-label="Herramientas" data-es-aria="Herramientas" data-en-aria="Tools"><button type="button" id="verReglas" aria-label="Cómo funciona" data-es-aria="Cómo funciona" data-en-aria="How it works"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.500 7h7M8.500 12h.01M12 12h.01M15.500 12h.01M8.500 16h.01M12 16h.01M15.500 16h.01"/></svg><span data-es="Cómo funciona" data-en="How it works">Cómo funciona</span></button><button type="button" id="descargar" aria-label="Descargar el presupuesto en Excel" data-es-aria="Descargar el presupuesto en Excel" data-en-aria="Download the budget in Excel"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 11 12 15.500 16.500 11M4.500 20h15"/></svg></button><div class="lang-toggle" id="langToggle" role="group" aria-label="Idioma" data-es-aria="Idioma" data-en-aria="Language"><button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button></div><button type="button" id="tema" class="ap-tema" aria-label="Cambiar entre claro y oscuro" data-es-aria="Cambiar entre claro y oscuro" data-en-aria="Switch between light and dark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></div></header>
+<div class="vista" id="v-pronostico" hidden><div class="ap-fil una"><div class="g"><label for="serieS" data-es="Serie" data-en="Series">Serie</label><select id="serieS"></select></div><div class="g"><label for="metodoS" data-es="Método" data-en="Method">Método</label><select id="metodoS"></select></div></div><div class="lee" id="pronTexto" aria-live="polite"></div><div class="grid"><article class="panel heroe c-8"><div class="kpis" id="kPron" role="group" aria-label="Cifra que muestra el gráfico" data-es-aria="Cifra que muestra el gráfico" data-en-aria="Figure shown in the chart"></div><div class="cue"><h2 id="pronTit"></h2><p class="sub" id="pronSub"></p><div class="col crece"><div class="gr-w" id="gPron" style="--alto:300px"><svg class="gr" role="img" aria-label=""></svg><div class="gr-tip"></div></div><div class="ley"></div></div></div></article>
+<article class="panel c-4"><h2 data-es="Mes a mes" data-en="Month by month">Mes a mes</h2><p class="sub" data-es="Pronóstico y rango de cada mes" data-en="Forecast and range for each month">Pronóstico y rango de cada mes</p><div class="tw" tabindex="0" role="group" aria-label="Pronóstico mes a mes" data-es-aria="Pronóstico mes a mes" data-en-aria="Month-by-month forecast"><table class="vg densa" id="tPron"></table></div><a class="btn sigue" href="#vista-presupuesto" data-v="presupuesto"><span data-es="Llevarlo a presupuesto" data-en="Turn it into a budget">Llevarlo a presupuesto</span></a></article>
+</div></div>
+<div class="vista" id="v-presupuesto" hidden><div class="lee" id="presNota"><div id="presTexto" aria-live="polite"></div></div><div class="grid"><article class="panel heroe c-8"><div class="kpis" id="kPres" style="--kpi-cols:3" aria-live="polite"></div><div class="cue"><h2 data-es="Presupuesto frente al pronóstico" data-en="Budget against the forecast">Presupuesto frente al pronóstico</h2><p class="sub" data-es="Venta mensual. La franja es el rango del pronóstico." data-en="Monthly sales. The band is the forecast range.">Venta mensual. La franja es el rango del pronóstico.</p><div class="col crece"><div class="gr-w" id="gPres" style="--alto:260px"><svg class="gr" role="img" aria-label=""></svg><div class="gr-tip"></div></div><div class="ley"></div></div></div></article>
+<article class="panel c-4"><h2 data-es="Mueve la meta" data-en="Move the target">Mueve la meta</h2><p class="sub" data-es="Los dos campos están conectados: al cambiar uno se calcula el otro." data-en="The two fields are linked: changing one recalculates the other.">Los dos campos están conectados: al cambiar uno se calcula el otro.</p><div class="campo"><label for="general" data-es="Ajuste sobre el pronóstico" data-en="Adjustment to the forecast">Ajuste sobre el pronóstico</label><span class="con-u"><input type="number" id="general" step="0.5" min="-100" max="500" inputmode="decimal"><span>%</span></span><input type="range" id="generalR" min="-30" max="50" step="0.5" aria-label="Ajuste, control deslizante" data-es-aria="Ajuste, control deslizante" data-en-aria="Adjustment, slider"><span class="tope" aria-hidden="true"><span>−30</span><span>0</span><span>+50</span></span></div><div class="campo"><label for="crece" data-es="Crecimiento frente a los últimos 12 meses" data-en="Growth over the last 12 months">Crecimiento frente a los últimos 12 meses</label><span class="con-u"><input type="number" id="crece" step="0.5" min="-100" max="1000" inputmode="decimal"><span>%</span></span></div><div class="fila sigue"><button class="btn" type="button" id="limpiar" data-es="Quitar ajustes" data-en="Clear adjustments">Quitar ajustes</button></div><div class="lee"><p data-es="En la tabla puedes ajustar un solo mes, por ejemplo por una promoción." data-en="In the table you can adjust a single month, for example for a promotion.">En la tabla puedes ajustar un solo mes, por ejemplo por una promoción.</p></div></article>
+<article class="panel c-12"><div class="cab"><h2 data-es="Presupuesto mes a mes" data-en="Month-by-month budget">Presupuesto mes a mes</h2><div class="fila"><button class="btn" type="button" id="aCsv" data-es="Descargar CSV" data-en="Download CSV">Descargar CSV</button><button class="btn primary" type="button" id="aExcel" data-es="Descargar Excel" data-en="Download Excel">Descargar Excel</button></div></div><div class="tw" tabindex="0" role="group" aria-label="Tabla del presupuesto" data-es-aria="Tabla del presupuesto" data-en-aria="Budget table"><table class="vg densa pres" id="tPres"></table></div></article>
+</div></div>
+<div class="vista" id="v-metodos" hidden><div class="lee"><div id="pruebaTexto" aria-live="polite"></div><p id="sesgoTexto"></p></div><div class="grid"><article class="panel c-4"><h2 data-es="Error medio de cada método" data-en="Average error of each method">Error medio de cada método</h2><p class="sub" data-es="Menos es mejor. Elige uno para usarlo en toda la aplicación." data-en="Lower is better. Choose one to use it across the app.">Menos es mejor. Elige uno para usarlo en toda la aplicación.</p><div id="metodos" role="radiogroup" aria-label="Método de pronóstico" data-es-aria="Método de pronóstico" data-en-aria="Forecasting method"></div><div class="lee" id="metDesc" aria-live="polite"><p data-met="anterior" hidden data-es="Cada mes vende lo mismo que hace un año. Es la vara que los demás deben superar." data-en="Each month sells the same as a year ago. It is the bar the others have to clear.">Cada mes vende lo mismo que hace un año. Es la vara que los demás deben superar.</p><p data-met="ritmo" hidden data-es="El año anterior, multiplicado por lo que crecieron los últimos 12 meses." data-en="Last year multiplied by the growth of the last 12 months.">El año anterior, multiplicado por lo que crecieron los últimos 12 meses.</p><p data-met="hw" hidden data-es="Separa nivel, tendencia y temporada, y da más peso a lo reciente. La tendencia se frena con el tiempo." data-en="Separates level, trend and season, and gives recent months more weight. The trend slows down over time.">Separa nivel, tendencia y temporada, y da más peso a lo reciente. La tendencia se frena con el tiempo.</p><p data-met="comb" hidden data-es="Combina el ritmo y Holt-Winters. Suele compensar los errores de cada uno." data-en="Combines pace and Holt-Winters. It often offsets the errors of each one.">Combina el ritmo y Holt-Winters. Suele compensar los errores de cada uno.</p></div></article>
+<article class="panel c-8"><div class="cab"><h2 data-es="Últimos 12 meses, pronosticados sin verlos" data-en="The last 12 months, forecast without seeing them">Últimos 12 meses, pronosticados sin verlos</h2><div class="fila"><button class="case-more" type="button" id="verPrueba" data-es="Ver los datos" data-en="View the data">Ver los datos</button></div></div><p class="sub" data-es="Venta mensual" data-en="Monthly sales">Venta mensual</p><div class="col crece"><div class="gr-w" id="gPrueba" style="--alto:320px"><svg class="gr" role="img" aria-label=""></svg><div class="gr-tip"></div></div><div class="ley"></div></div></article>
+</div></div>
+<div class="vista" id="v-datos" hidden><div class="lee" id="datosNota"></div><div class="grid"><article class="panel c-4"><h2 data-es="Origen" data-en="Source">Origen</h2><div id="ejemplos" role="radiogroup" aria-label="Serie de ventas" data-es-aria="Serie de ventas" data-en-aria="Sales series"><label class="opc"><input type="radio" name="serie" value="papeleria" checked><span><b data-es="Papelería" data-en="Stationery store">Papelería</b><span data-es="Temporada escolar en enero y crecimiento parejo" data-en="Back-to-school season in January and steady growth">Temporada escolar en enero y crecimiento parejo</span></span></label><label class="opc"><input type="radio" name="serie" value="ropa"><span><b data-es="Tienda de ropa" data-en="Clothing store">Tienda de ropa</b><span data-es="Pico en diciembre y crecimiento que se frena" data-en="December peak and slowing growth">Pico en diciembre y crecimiento que se frena</span></span></label><label class="opc"><input type="radio" name="serie" value="caida"><span><b data-es="Producto en caída" data-en="Declining product">Producto en caída</b><span data-es="Pierde ventas cada año y tuvo un golpe en 2025" data-en="Loses sales every year and took a hit in 2025">Pierde ventas cada año y tuvo un golpe en 2025</span></span></label><label class="opc"><input type="radio" name="serie" value="propio"><span><b data-es="Mis datos" data-en="My data">Mis datos</b><span data-es="Pega dos columnas o abre un CSV" data-en="Paste two columns or open a CSV">Pega dos columnas o abre un CSV</span></span></label></div><div id="propios" hidden><label for="pegar" data-es="Mes y venta, una fila por mes (mínimo 36 meses)" data-en="Month and sales, one row per month (at least 36 months)">Mes y venta, una fila por mes (mínimo 36 meses)</label><textarea id="pegar" rows="6" spellcheck="false" autocomplete="off" aria-describedby="estadoDatos" placeholder="2023-01&#9;1250&#10;2023-02&#9;1180&#10;2023-03&#9;1320"></textarea><div class="fila"><button class="btn primary" type="button" id="usar" data-es="Usar estos datos" data-en="Use this data">Usar estos datos</button><label class="btn" for="archivo"><span data-es="Abrir CSV" data-en="Open CSV">Abrir CSV</span></label><input class="sr-only" type="file" id="archivo" accept=".csv,.txt,.tsv" aria-label="Abrir un archivo CSV" data-es-aria="Abrir un archivo CSV" data-en-aria="Open a CSV file"></div><p class="vnote" id="estadoDatos" role="status"></p></div><div class="lee"><p data-es="El cálculo corre en tu navegador: los datos no se envían ni se guardan, y se borran al recargar la página." data-en="The calculation runs in your browser: the data is not sent or stored, and it is erased when you reload the page.">El cálculo corre en tu navegador: los datos no se envían ni se guardan, y se borran al recargar la página.</p></div></article>
+<article class="panel c-8"><div class="cab"><h2 data-es="Historia de ventas" data-en="Sales history">Historia de ventas</h2><div class="fila"><button class="case-more" type="button" id="verHist" data-es="Ver los datos" data-en="View the data">Ver los datos</button></div></div><p class="sub" data-es="Venta mensual" data-en="Monthly sales">Venta mensual</p><div class="col crece"><div class="gr-w" id="gHist" style="--alto:320px"><svg class="gr" role="img" aria-label=""></svg><div class="gr-tip"></div></div><div class="ley"></div></div></article>
+</div></div>
+<footer class="ap-pie"><span data-es="El rango dice cuánto puede fallar el pronóstico: planea con él y no con una sola cifra." data-en="The range shows how far off the forecast can be: plan with it, not with a single figure.">El rango dice cuánto puede fallar el pronóstico: planea con él y no con una sola cifra.</span><span id="vPer"></span></footer>
+</main>
+<div class="modal-back" id="mReglas"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="regTit"><button class="modal-close" type="button" aria-label="Cerrar" data-es-aria="Cerrar" data-en-aria="Close">✕</button><h2 class="modal-title" id="regTit" tabindex="-1" data-es="Cómo funciona" data-en="How it works">Cómo funciona</h2><div class="tw" tabindex="0" role="group" aria-label="Métodos y reglas" data-es-aria="Métodos y reglas" data-en-aria="Methods and rules"><table class="vg densa reglas"><tbody><tr><th scope="row" data-es="Repetir el año anterior" data-en="Repeat last year">Repetir el año anterior</th><td data-es="Cada mes vende lo mismo que hace un año. Es la vara que los demás deben superar." data-en="Each month sells the same as a year ago. It is the bar the others have to clear.">Cada mes vende lo mismo que hace un año. Es la vara que los demás deben superar.</td></tr><tr><th scope="row" data-es="Año anterior con el ritmo actual" data-en="Last year at the current pace">Año anterior con el ritmo actual</th><td data-es="El año anterior, multiplicado por lo que crecieron los últimos 12 meses." data-en="Last year multiplied by the growth of the last 12 months.">El año anterior, multiplicado por lo que crecieron los últimos 12 meses.</td></tr><tr><th scope="row" data-es="Holt-Winters amortiguado" data-en="Damped Holt-Winters">Holt-Winters amortiguado</th><td data-es="Separa nivel, tendencia y temporada, y da más peso a lo reciente. La tendencia se frena con el tiempo." data-en="Separates level, trend and season, and gives recent months more weight. The trend slows down over time.">Separa nivel, tendencia y temporada, y da más peso a lo reciente. La tendencia se frena con el tiempo.</td></tr><tr><th scope="row" data-es="Promedio de los dos anteriores" data-en="Average of the previous two">Promedio de los dos anteriores</th><td data-es="Combina el ritmo y Holt-Winters. Suele compensar los errores de cada uno." data-en="Combines pace and Holt-Winters. It often offsets the errors of each one.">Combina el ritmo y Holt-Winters. Suele compensar los errores de cada uno.</td></tr><tr><th scope="row" data-es="Prueba" data-en="Test">Prueba</th><td data-es="Se esconden 12 meses y se pronostican solo con los anteriores. Se repite con hasta 12 puntos de corte. El error es la suma de las diferencias, sin signo, sobre la venta real (WAPE)." data-en="Twelve months are hidden and forecast using only the earlier ones. This is repeated from up to 12 starting points. The error is the sum of the differences, ignoring their sign, over actual sales (WAPE).">Se esconden 12 meses y se pronostican solo con los anteriores. Se repite con hasta 12 puntos de corte. El error es la suma de las diferencias, sin signo, sobre la venta real (WAPE).</td></tr><tr><th scope="row" data-es="Rango" data-en="Range">Rango</th><td data-es="Es el pronóstico ± 2,25 veces el error de la prueba. El factor se ajustó con 20 series públicas del comercio minorista del DANE: contuvo entre 75 y 84 % de los meses y entre 80 y 91 % de los totales anuales." data-en="It is the forecast ± 2.25 times the test error. The factor was tuned on 20 public retail series from DANE, Colombia’s statistics office: it contained 75 to 84% of the months and 80 to 91% of the annual totals.">Es el pronóstico ± 2,25 veces el error de la prueba. El factor se ajustó con 20 series públicas del comercio minorista del DANE: contuvo entre 75 y 84 % de los meses y entre 80 y 91 % de los totales anuales.</td></tr><tr><th scope="row" data-es="Límites" data-en="Limits">Límites</th><td data-es="No conoce promociones, precios, festivos ni faltantes de inventario: eso lo pone quien planea, en los ajustes. Tampoco anticipa choques." data-en="It does not know about promotions, prices, holidays or stockouts: the planner adds those through the adjustments. It does not anticipate shocks either.">No conoce promociones, precios, festivos ni faltantes de inventario: eso lo pone quien planea, en los ajustes. Tampoco anticipa choques.</td></tr></tbody></table></div></div></div>
+<div class="modal-back" id="mHist"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="histT"><button class="modal-close" type="button" aria-label="Cerrar" data-es-aria="Cerrar" data-en-aria="Close">✕</button><h2 class="modal-title" id="histT" tabindex="-1" data-es="Historia de ventas" data-en="Sales history">Historia de ventas</h2><div class="tw alta" tabindex="0" role="group" aria-label="Historia de ventas" data-es-aria="Historia de ventas" data-en-aria="Sales history"><table class="vg densa" id="tHist"></table></div></div></div>
+<div class="modal-back" id="mPrueba"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="prueT"><button class="modal-close" type="button" aria-label="Cerrar" data-es-aria="Cerrar" data-en-aria="Close">✕</button><h2 class="modal-title" id="prueT" tabindex="-1" data-es="Prueba de los métodos" data-en="Testing the methods">Prueba de los métodos</h2><div class="tw alta" tabindex="0" role="group" aria-label="Prueba de los métodos" data-es-aria="Prueba de los métodos" data-en-aria="Testing the methods"><table class="vg densa" id="tPrueba"></table></div></div></div>
+<div class="modal-back pal" id="mPal"><div class="modal" role="dialog" aria-modal="true" aria-label="Buscar" data-es-aria="Buscar" data-en-aria="Search"><input id="palQ" type="text" role="combobox" aria-expanded="false" aria-controls="palL" aria-autocomplete="list" autocomplete="off" spellcheck="false" aria-label="Busca una vista, una acción o un dato" data-es-aria="Busca una vista, una acción o un dato" data-en-aria="Search for a view, an action or a figure"><button class="modal-close" type="button" aria-label="Cerrar" data-es-aria="Cerrar" data-en-aria="Close">✕</button><ul id="palL" role="listbox" aria-label="Resultados" data-es-aria="Resultados" data-en-aria="Results"></ul><p id="palN" role="status" hidden data-es="Nada coincide. Prueba con otra palabra." data-en="Nothing matches. Try another word.">Nada coincide. Prueba con otra palabra.</p></div></div>
+<script id="jdc-app">
+/* JDC aplicación v2 · idioma, tema, menú que se pliega, detalle lateral, buscador (Ctrl K) y vistas. Común a todas las aplicaciones */
+(function(){var D=document,H=D.documentElement,B=D.body,$=function(i){return D.getElementById(i)};
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function l(){return H.lang.slice(0,2)==='en'?'en':'es'}
+function textos(){D.querySelectorAll('[data-es]').forEach(function(e){e.textContent=e.getAttribute('data-'+l())});
+D.querySelectorAll('[data-es-aria]').forEach(function(e){var t=e.getAttribute('data-'+l()+'-aria');e.setAttribute('aria-label',t);if(e.closest('.ap-util')&&!e.closest('.lang-toggle'))e.title=t});pistas()}
+function direccion(){try{var u=new URL(location.href),p=u.searchParams,c=false;[['lang',l()],['theme',B.classList.contains('theme-dark')?'dark':'light']].forEach(function(x){if(p.has(x[0])&&p.get(x[0])!==x[1]){p.set(x[0],x[1]);c=true}});if(c)history.replaceState(history.state,'',u)}catch(e){}}
+function cambio(){textos();direccion();D.dispatchEvent(new Event('jdc:cambio'))}
+function idioma(x){H.lang=x;D.querySelectorAll('#langToggle button').forEach(function(b){var on=b.dataset.lang===x;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)});cambio()}
+var q=new URLSearchParams(location.search).get('lang'),g=store.get('jdc-lang');
+/* Enlaces al portafolio: llevan el idioma y el tema vigentes */
+['pointerdown','focusin','click'].forEach(function(t){D.addEventListener(t,function(ev){var a=ev.target.closest&&ev.target.closest('a[data-int]');if(!a)return;try{var u=new URL(a.href);u.searchParams.set('lang',l());u.searchParams.set('theme',B.classList.contains('theme-dark')?'dark':'light');a.href=u.href}catch(e){}},true)});
+$('langToggle').addEventListener('click',function(e){var b=e.target.closest('button[data-lang]');if(b){store.set('jdc-lang',b.dataset.lang);idioma(b.dataset.lang)}});
+$('tema').addEventListener('click',function(){store.set('jdc-theme',B.classList.toggle('theme-dark')?'dark':'light');cambio()});
+/* Menú: se pliega a íconos cuando la persona quiere y siempre en pantallas medianas. Plegado, cada ícono dice su nombre al pasar el cursor */
+var pl=$('plegar');
+function pistas(){var si=B.classList.contains('plegado');D.querySelectorAll('.men a,.ap-fin :is(a,button),.ap-busca').forEach(function(a){var x=a.querySelector('span[data-es]');if(si&&x)a.title=x.textContent;else a.removeAttribute('title')})}
+function plegar(){var m=innerWidth>860&&innerWidth<1181,si=m||innerWidth>860&&store.get('jdc-menu')==='plegado';B.classList.toggle('plegado',si);if(pl){pl.hidden=m;pl.setAttribute('aria-expanded',!si)}pistas()}
+if(pl)pl.addEventListener('click',function(){store.set('jdc-menu',B.classList.contains('plegado')?'abierto':'plegado');plegar();dispatchEvent(new Event('resize'))});
+plegar();addEventListener('resize',plegar);
+/* Ventanas: una a la vez, con el resto de la página quieto */
+var antes=null,FUERA=[].slice.call(D.querySelectorAll('.ap-riel,.ap-pag,.skip-link'));
+function abrir(id,foco){antes=D.activeElement;$(id).classList.add('open');B.classList.add('modal-open');FUERA.forEach(function(e){e.inert=true});var f=foco?$(foco):$(id).querySelector('.modal-close');if(f)f.focus()}
+function cerrar(sin){var m=D.querySelector('.modal-back.open');if(!m)return;m.classList.remove('open');B.classList.remove('modal-open');FUERA.forEach(function(e){e.inert=false});if(antes&&!sin)antes.focus();antes=null}
+D.addEventListener('click',function(e){if(e.target.closest('.modal-close')||e.target.classList.contains('modal-back'))cerrar()});
+D.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar()});
+D.addEventListener('click',function(e){var b=e.target.closest('[data-clic]');if(b){e.preventDefault();cerrar(true);$(b.getAttribute('data-clic')).click()}});
+/* Buscador: vistas, acciones y lo que cada aplicación agregue con App.buscar = function(texto){return [{n:nombre,d:tipo,ic:ícono,ir:función}]} */
+var pq=$('palQ'),pul=$('palL'),PR=[],pi=0;
+function norma(x){return x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
+function hallar(){var q=norma(pq.value),en=l()==='en',R=[].map.call(D.querySelectorAll('#menu a[data-v],#menu a[role=button]'),function(a){var p=a.getAttribute('data-q-'+l())||'';return{n:a.querySelector('span').textContent,d:en?'View':'Vista',x:p,ic:a.querySelector('svg').outerHTML,ir:function(){a.click()}}})
+.concat([].map.call(D.querySelectorAll('.ap-util button[id]'),function(b){return{n:b.getAttribute('aria-label'),d:en?'Action':'Acción',x:'',ic:b.querySelector('svg').outerHTML,ir:function(){b.click()}}})).filter(function(o){return !q||norma(o.n+' '+o.x).indexOf(q)>=0});
+if(q&&window.App.buscar)R=R.slice(0,4).concat(window.App.buscar(pq.value.trim(),q)||[]);PR=R.slice(0,12);pi=0;listar()}
+function listar(){pul.innerHTML='';PR.forEach(function(o,i){var e=D.createElement('li'),s=D.createElement('span'),d=D.createElement('small');e.id='pal-'+i;e.setAttribute('role','option');e.setAttribute('aria-selected',i===pi);e.innerHTML=o.ic||'';s.textContent=o.n;d.textContent=o.d;e.append(s,d);pul.appendChild(e)});pul.hidden=!PR.length;$('palN').hidden=!!PR.length;pq.setAttribute('aria-expanded',!!PR.length);if(PR.length){pq.setAttribute('aria-activedescendant','pal-'+pi);pul.children[pi].scrollIntoView({block:'nearest'})}else pq.removeAttribute('aria-activedescendant')}
+function elegir(i){var o=PR[i];if(!o)return;cerrar();o.ir()}
+if(pq){pq.addEventListener('input',hallar);pq.addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowDown'||k==='ArrowUp'){e.preventDefault();if(PR.length){pi=(pi+(k==='ArrowDown'?1:PR.length-1))%PR.length;listar()}}else if(k==='Enter'){e.preventDefault();elegir(pi)}});
+pul.addEventListener('click',function(e){var x=e.target.closest('li');if(x)elegir([].indexOf.call(pul.children,x))});
+var palabrir=function(){if(D.querySelector('.modal-back.open'))return;pq.value='';abrir('mPal','palQ');hallar()};$('verPal').addEventListener('click',palabrir);
+D.addEventListener('keydown',function(e){var c=D.activeElement,w=c&&/^(INPUT|TEXTAREA|SELECT)$/.test(c.tagName);if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();palabrir()}else if(e.key==='/'&&!w&&!e.ctrlKey&&!e.altKey){e.preventDefault();palabrir()}})}
+var mas=$('apMas');if(mas)mas.addEventListener('click',function(){abrir('mMas')});
+var osc=false;addEventListener('beforeprint',function(){osc=B.classList.contains('theme-dark');B.classList.remove('theme-dark');D.dispatchEvent(new Event('jdc:cambio'))});
+addEventListener('afterprint',function(){if(osc){B.classList.add('theme-dark');D.dispatchEvent(new Event('jdc:cambio'))}});
+/* Entrada suave de la vista; se quita al terminar para que un cambio de filtro no la repita */
+function entrar(v){var e=$('v-'+v);if(!e)return;e.classList.add('nueva');setTimeout(function(){e.classList.remove('nueva')},520)}
+/* Tablas que no caben en pantallas anchas: primero se juntan las columnas después se quitan las barritas y baja la letra a 12, y al final se desliza con el nombre fijo, como en el celular */
+function caber(c){var m=c.querySelector('table'),no=function(){return c.scrollWidth>c.clientWidth+1};if(!m)return;m.classList.remove('junta','sin-b');c.classList.remove('desl');if(innerWidth<861||!c.clientWidth)return;if(no())m.classList.add('junta');if(no())m.classList.add('sin-b');if(no())c.classList.add('desl')}
+function tablas(){D.querySelectorAll('.vista:not([hidden]) .tw').forEach(caber)}
+if(window.MutationObserver){var mo=new MutationObserver(function(L){var v=[];L.forEach(function(x){var c=x.target.closest('.tw');if(c&&v.indexOf(c)<0){v.push(c);caber(c)}})});D.querySelectorAll('.vista .tw table').forEach(function(m){mo.observe(m,{childList:true})})}
+addEventListener('resize',tablas);
+/* Vistas: una a la vez, con su título y su pregunta; la dirección la recuerda. Uso: App.vistas(pintar), al final del guion de la aplicación */
+function vistas(pintar){var M=[].slice.call(D.querySelectorAll('#menu a[data-v]')),v=M[0].dataset.v,q=function(x){return M.filter(function(a){return a.dataset.v===x})[0]},an='',tm;
+function nombres(){var a=q(v);$('vTit').textContent=a.getAttribute('data-n-'+l());$('vPreg').textContent=a.getAttribute('data-q-'+l())}
+function dibujar(){pintar(v);if([].some.call(D.querySelectorAll('#v-'+v+' .gr-w'),function(c){var b=c.querySelector('svg').viewBox.baseVal;return c.clientWidth&&b&&(Math.abs(b.height-c.clientHeight)>1||Math.abs(b.width-c.clientWidth)>1)}))pintar(v)}
+function poner(x,foco){if(!q(x))return;v=x;D.querySelectorAll('.vista').forEach(function(e){e.hidden=e.id!=='v-'+v});entrar(v);D.querySelectorAll('#menu a[data-v],#mMas a[data-v]').forEach(function(a){if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+if(mas)mas.classList.toggle('act',!D.querySelector('#menu a.fijo[aria-current]'));nombres();dibujar();tablas();if(foco){try{history.replaceState(history.state,'','#vista-'+v)}catch(e){}scrollTo(0,0);$('vTit').focus({preventScroll:true})}}
+D.addEventListener('click',function(e){var a=e.target.closest('a[data-v]');if(a){e.preventDefault();cerrar(true);poner(a.dataset.v,true)}});
+function dir(){var h=/^#vista-(\w+)$/.exec(location.hash);return h&&q(h[1])?h[1]:''}
+addEventListener('hashchange',function(){var x=dir();if(x&&x!==v)poner(x,true)});
+addEventListener('resize',function(){var z=innerWidth+'x'+innerHeight;if(z===an||innerWidth<861&&z.split('x')[0]===an.split('x')[0])return;an=z;clearTimeout(tm);tm=setTimeout(dibujar,120)});
+D.addEventListener('jdc:cambio',function(){nombres();dibujar()});an=innerWidth+'x'+innerHeight;poner(dir()||v);if(D.fonts&&D.fonts.ready)D.fonts.ready.then(function(){dibujar();tablas()});
+return{ir:function(x){poner(x,true)},cual:function(){return v}}}
+/* Ancho real de un rótulo de gráfico (12 px, seminegra), para que ninguno pise a otro */
+var lz;function mide(x){lz=lz||D.createElement('canvas').getContext('2d');lz.font='700 12px '+getComputedStyle(B).fontFamily;return lz.measureText(x).width}
+window.App={mide:mide,abrir:abrir,cerrar:cerrar,idioma:l,vistas:vistas,entrar:entrar,norma:norma};
+idioma(q==='es'||q==='en'?q:g==='es'||g==='en'?g:/^en\b/i.test(navigator.language||'')?'en':'es')})();
+</script>
+<script id="simulador">
+/* Motor del simulador: lectura de datos, métodos, prueba hacia atrás, rango y presupuesto. Sin pantalla: se prueba en Node */
+var Motor = (function () {
+  var S = 12, MIN = 36, MAX = 120, APR = 24, CORTES = 12;
+  var MES = { ene: 1, jan: 1, feb: 2, mar: 3, abr: 4, apr: 4, may: 5, jun: 6, jul: 7, ago: 8, aug: 8, sep: 9, set: 9, oct: 10, nov: 11, dic: 12, dec: 12 };
+  function suma(a) { var s = 0; for (var i = 0; i < a.length; i++) s += a[i]; return s; }
+
+  /* ---------- Lectura: dos columnas, mes y venta ---------- */
+  function anio(t) { var a = +t; return t.length === 2 ? 2000 + a : a; }
+  /* Devuelve [año, mes] o, si el orden día/mes es dudoso, {a, b, y} */
+  function fecha(t) {
+    t = t.trim().toLowerCase().replace(/^["']|["']$/g, '').replace(/[t ]\d{1,2}:\d{2}(:\d{2})?.*$/, '').trim(); var m;
+    if ((m = t.match(/^(\d{4})[-\/. ](\d{1,2})(?:[-\/. ]\d{1,2})?$/)) || (m = t.match(/^((?:19|20)\d{2})(\d{2})$/))) return [+m[1], +m[2]];
+    if ((m = t.match(/^(\d{1,2})[-\/. ](\d{4})$/))) return [+m[2], +m[1]];
+    if ((m = t.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4}|\d{2})$/))) return { a: +m[1], b: +m[2], y: anio(m[3]) };
+    if ((m = t.match(/^(?:\d{1,2}[-\/. ]+(?:de +)?)?([a-záéíóú]{3,10})\.?[-\/, ]*(?:de(?:l)? +)?(\d{4}|\d{2})$/)) && MES[m[1].slice(0, 3)]) return [anio(m[2]), MES[m[1].slice(0, 3)]];
+    return null;
+  }
+  function limpio(t) { return t.trim().replace(/^["']|["']$/g, '').replace(/[$€\s\u00a0\u202f]/g, '').replace(/^(cop|usd|eur)/i, ''); }
+  /* El separador decimal se decide con toda la columna: 1.200 es mil doscientos, salvo que otra cifra muestre que el punto es decimal */
+  function decimal(col) {
+    var p = 0, c = 0;
+    for (var i = 0; i < col.length; i++) {
+      var t = col[i], ip = t.lastIndexOf('.'), ic = t.lastIndexOf(',');
+      if (ip >= 0 && ic >= 0) return ip > ic ? '.' : ',';
+      var np = t.split('.').length - 1, nc = t.split(',').length - 1;
+      if (np > 1) return ','; if (nc > 1) return '.';
+      if (np === 1 && (t.length - ip - 1 !== 3 || /^-?0?\./.test(t))) p++;
+      if (nc === 1 && (t.length - ic - 1 !== 3 || /^-?0?,/.test(t))) c++;
+    }
+    return p ? '.' : c ? ',' : '';
+  }
+  function numero(t, d) {
+    var p = d ? t.split(d) : [t], e = p[0], dec = p.length > 1 ? p[1] : '';
+    if (p.length > 2 || (dec && !/^\d+$/.test(dec))) return NaN;
+    if (/[.,]/.test(e)) { if (!/^[+-]?\d{1,3}([.,])\d{3}(\1\d{3})*$/.test(e)) return NaN; e = e.replace(/[.,]/g, ''); }   /* los miles van de a tres */
+    return /^[+-]?\d*$/.test(e) && /\d/.test(e + dec) ? +(e + '.' + (dec || '0')) : NaN;
+  }
+  function partir(l, sep) {
+    if (sep === ' ') { var k = l.trim().match(/^(.*\S)\s+(\S+)$/); return k ? [k[1], k[2]] : [l]; }
+    if (sep === ',') { var j = l.indexOf(','); return j < 0 ? [l] : [l.slice(0, j), l.slice(j + 1)]; }
+    var p = l.split(sep); while (p.length > 2 && !p[p.length - 1].trim()) p.pop(); return p;
+  }
+  function leer(texto, ingles) {
+    var ls = String(texto).replace(/^\ufeff/, '').split(/\r?\n/).map(function (l, i) { return { t: l, n: i + 1 }; }).filter(function (l) { return l.t.replace(/[;,\t|\s]/g, ''); });
+    if (!ls.length) return { error: 'vacio' };
+    var u = ls[ls.length - 1].t, sep = u.indexOf('\t') >= 0 ? '\t' : u.indexOf(';') >= 0 ? ';' : u.indexOf('|') >= 0 ? '|' : /^[^,]*\d[^,]*,\s*["$\d.-]/.test(u) && fecha(u.split(',')[0]) ? ',' : ' ';
+    var filas = [], i, p, f;
+    for (i = 0; i < ls.length; i++) {
+      p = partir(ls[i].t, sep);
+      if (p.length > 2) return { error: 'columnas', fila: ls[i].n };
+      f = fecha(p[0]);
+      if (i === 0 && (!f || p.length < 2 || !/\d/.test(p[1]))) continue;             /* encabezado */
+      if (!f) return { error: 'fecha', fila: ls[i].n, texto: p[0].trim().slice(0, 30) };
+      if (p.length < 2 || !p[1].trim()) return { error: 'sinvalor', fila: ls[i].n };
+      filas.push({ f: f, v: limpio(p[1]), n: ls[i].n, crudo: p[1].trim() });
+    }
+    if (!filas.length) return { error: 'vacio' };
+    var d = decimal(filas.map(function (x) { return x.v; }));
+    for (i = 0; i < filas.length; i++) {
+      filas[i].x = numero(filas[i].v, d);
+      if (!isFinite(filas[i].x)) return { error: 'numero', fila: filas[i].n, texto: filas[i].crudo.slice(0, 30) };
+    }
+    function armar(dm) {                                                              /* dm: día primero */
+      var g = {}, rep = 0;
+      for (var i = 0; i < filas.length; i++) {
+        var f = filas[i].f, y = f.length ? f[0] : f.y, m = f.length ? f[1] : dm ? f.b : f.a;
+        if (!(m >= 1 && m <= 12) || y < 1950 || y > 2100) return { error: 'fecha', fila: filas[i].n, texto: partir(ls.filter(function (l) { return l.n === filas[i].n; })[0].t, sep)[0].trim() };
+        var k = y * 12 + m - 1; if (k in g) rep++; g[k] = (g[k] || 0) + filas[i].x;
+      }
+      var ks = Object.keys(g).map(Number).sort(function (a, b) { return a - b; }), falta = null;
+      for (i = 1; i < ks.length; i++) if (ks[i] !== ks[i - 1] + 1) { falta = ks[i - 1] + 1; break; }
+      return { ini: ks[0], y: ks.map(function (k) { return g[k]; }), rep: rep, falta: falta };
+    }
+    var dudoso = filas.some(function (x) { return !x.f.length; }), r = armar(!ingles);
+    if (dudoso && (r.error || r.falta !== null)) { var q = armar(ingles); if (!q.error && q.falta === null) r = q; }
+    if (r.error) return r;
+    if (r.falta !== null) return { error: 'hueco', mes: r.falta };
+    for (i = 0; i < r.y.length; i++) if (r.y[i] < 0) return { error: 'negativo', mes: r.ini + i };
+    if (r.y.length < MIN) return { error: 'corta', n: r.y.length, min: MIN };
+    var rec = Math.max(0, r.y.length - MAX); r.ini += rec; r.y = r.y.slice(rec);
+    if (!(suma(r.y.slice(-S)) > 0) || !(suma(r.y.slice(0, S)) > 0)) return { error: 'ceros' };
+    return { ini: r.ini, y: r.y, avisos: { repetidos: r.rep, recortados: rec, decimal: d } };
+  }
+
+  /* ---------- Métodos: cada uno recibe la historia y devuelve 12 meses ---------- */
+  function anterior(y) { return y.slice(-S); }
+  function ritmo(y) { var n = y.length, a = suma(y.slice(n - S)), b = suma(y.slice(n - 2 * S, n - S)), k = b > 0 ? a / b : 1; return y.slice(-S).map(function (v) { return v * k; }); }
+
+  /* Holt-Winters con tendencia amortiguada; estacionalidad multiplicativa, o aditiva si hay meses en cero */
+  var LIM = [[0.01, 0.99], [0, 0.5], [0, 0.6], [0.8, 0.98]];
+  function inicial(y, mult) {
+    var A = Math.floor(y.length / S), m1 = suma(y.slice(0, S)) / S, m2 = suma(y.slice(S, 2 * S)) / S, b = (m2 - m1) / S, l = m1 - b * (S + 1) / 2, s = [], i, j, k = Math.min(A, 3), med = [];
+    for (j = 0; j < k; j++) med.push(suma(y.slice(j * S, (j + 1) * S)) / S);
+    for (i = 0; i < S; i++) { var z = 0; for (j = 0; j < k; j++) { var niv = med[j] + b * (i - (S - 1) / 2); if (!(niv > 0)) niv = med[j] || 1e-9; z += mult ? y[j * S + i] / niv : y[j * S + i] - niv; } s.push(z / k); }
+    var c = suma(s) / S; return { l: l, b: b, s: s.map(function (v) { return mult ? v / c : v - c; }) };
+  }
+  function correr(y, p, ini, mult) {
+    var l = ini.l, b = ini.b, s = ini.s.slice(), a = p[0], be = p[1], g = p[2], f = p[3], sse = 0;
+    for (var t = 0; t < y.length; t++) {
+      var i = t % S, base = l + f * b, e = y[t] - (mult ? base * s[i] : base + s[i]); sse += e * e;
+      var nl = mult ? a * y[t] / s[i] + (1 - a) * base : a * (y[t] - s[i]) + (1 - a) * base;
+      s[i] = mult ? g * y[t] / base + (1 - g) * s[i] : g * (y[t] - base) + (1 - g) * s[i];
+      b = be * (nl - l) + (1 - be) * f * b; l = nl;
+      if (!isFinite(l) || (mult && (l <= 0 || base <= 0 || s[i] <= 0))) return { sse: Infinity };
+    }
+    return { sse: sse, l: l, b: b, s: s };
+  }
+  function acotar(p) { return p.map(function (v, i) { return Math.min(LIM[i][1], Math.max(LIM[i][0], v)); }); }
+  function ajustar(y) {
+    var mult = y.every(function (v) { return v > 0; }), ini = inicial(y, mult), esc = suma(y.map(function (v) { return v * v; })) || 1;
+    var costo = function (p) { return correr(y, acotar(p), ini, mult).sse / esc; }, mejor = null, vb = Infinity;
+    [0.05, 0.2, 0.4, 0.7].forEach(function (a) { [0, 0.05, 0.2].forEach(function (b) { [0, 0.1, 0.3].forEach(function (g) { [0.85, 0.95].forEach(function (f) { var v = costo([a, b, g, f]); if (v < vb) { vb = v; mejor = [a, b, g, f]; } }); }); }); });
+    if (!mejor) return null;
+    /* Nelder-Mead dentro de los límites, dos arranques */
+    for (var vuelta = 0; vuelta < 2; vuelta++) {
+      var X = [mejor.slice()], paso = [0.1, 0.05, 0.08, -0.05], i, k;
+      for (i = 0; i < 4; i++) { var q = mejor.slice(); q[i] += paso[i] * (q[i] + paso[i] > LIM[i][1] || q[i] + paso[i] < LIM[i][0] ? -1 : 1); X.push(acotar(q)); }
+      X = X.map(function (x) { return { x: x, v: costo(x) }; });
+      for (k = 0; k < 160; k++) {
+        X.sort(function (a, b) { return a.v - b.v; }); if (X[4].v - X[0].v < 1e-13) break;
+        var c = [0, 1, 2, 3].map(function (d) { return (X[0].x[d] + X[1].x[d] + X[2].x[d] + X[3].x[d]) / 4; });
+        var mov = function (r) { var x = acotar(c.map(function (v, d) { return v + r * (v - X[4].x[d]); })); return { x: x, v: costo(x) }; };
+        var R = mov(1), E;
+        if (R.v < X[0].v) { E = mov(2); X[4] = E.v < R.v ? E : R; }
+        else if (R.v < X[3].v) X[4] = R;
+        else { E = mov(R.v < X[4].v ? 0.5 : -0.5); if (E.v < Math.min(R.v, X[4].v)) X[4] = E; else for (i = 1; i < 5; i++) { var z = X[i].x.map(function (v, d) { return (v + X[0].x[d]) / 2; }); X[i] = { x: z, v: costo(z) }; } }
+      }
+      X.sort(function (a, b) { return a.v - b.v; }); mejor = X[0].x;
+    }
+    var r = correr(y, mejor, ini, mult); return { p: mejor, mult: mult, l: r.l, b: r.b, s: r.s, sse: r.sse, n: y.length };
+  }
+  function proyectar(m, H) {
+    var o = [], fb = 0, f = m.p[3], pf = 1;
+    for (var h = 1; h <= H; h++) { pf *= f; fb += pf; var base = m.l + fb * m.b, s = m.s[(m.n + h - 1) % S]; o.push(Math.max(0, m.mult ? base * s : base + s)); }
+    return o;
+  }
+  function hw(y) { var m = ajustar(y); return m ? proyectar(m, S) : ritmo(y); }
+  function todos(y) { var a = ritmo(y), b = hw(y); return { anterior: anterior(y), ritmo: a, hw: b, comb: a.map(function (v, i) { return (v + b[i]) / 2; }) }; }
+  var METODOS = ['anterior', 'ritmo', 'hw', 'comb'];
+
+  /* Rango de cerca de 8 de cada 10, para un mes y para el total anual: K veces el error medio de la prueba.
+     K se ajustó con 20 series públicas del DANE y se midió aparte en series simuladas (pruebas/cobertura.js) */
+  var K = 2.25;
+  /* ---------- Prueba: esconder 12 meses y pronosticarlos, con hasta 12 cortes ---------- */
+  function probar(y) {
+    var n = y.length, c0 = Math.max(APR, n - S - CORTES + 1), acum = {}, ultimo = null, cortes = 0;
+    METODOS.forEach(function (k) { acum[k] = { ea: 0, e: 0 }; });
+    var real = 0;
+    for (var c = c0; c <= n - S; c++) {
+      var f = todos(y.slice(0, c)), a = y.slice(c, c + S); real += suma(a); cortes++; ultimo = { corte: c, f: f, real: a };
+      METODOS.forEach(function (k) {
+        var z = acum[k]; for (var h = 0; h < S; h++) { var e = f[k][h] - a[h]; z.e += e; z.ea += Math.abs(e); }
+      });
+    }
+    var res = {}; METODOS.forEach(function (k) {
+      var z = acum[k], err = z.ea / real;
+      res[k] = { error: err, sesgo: z.e / real, rango: K * err };
+    });
+    var orden = METODOS.slice().sort(function (a, b) { return res[a].error - res[b].error || METODOS.indexOf(a) - METODOS.indexOf(b); });
+    return { metodos: res, orden: orden, cortes: cortes, ultimo: ultimo };
+  }
+
+  /* ---------- Todo junto ---------- */
+  function analizar(serie) {
+    var p = probar(serie.y), f = todos(serie.y);
+    return { ini: serie.ini, y: serie.y, prueba: p, pron: f, mejor: p.orden[0], ultimos12: suma(serie.y.slice(-S)) };
+  }
+  function presupuesto(f, general, mes) { return f.map(function (v, i) { return v * (1 + general) * (1 + (mes[i] || 0)); }); }
+  /* Ajuste general que hace falta para crecer g frente a los últimos 12 meses */
+  function ajustePara(g, f, mes, u12) { var b = suma(presupuesto(f, 0, mes)); return b > 0 ? (1 + g) * u12 / b - 1 : 0; }
+  return { leer: leer, analizar: analizar, probar: probar, ajustar: ajustar, correr: correr, inicial: inicial, proyectar: proyectar, todos: todos, presupuesto: presupuesto, ajustePara: ajustePara, suma: suma, METODOS: METODOS, K: K, S: S, MIN: MIN, MAX: MAX };
+})();
+/* Libro de Excel escrito en el navegador, sin librerías ni servidor: hojas en XML dentro de un ZIP sin compresión */
+var Excel = (function () {
+  var TC = []; for (var i = 0; i < 256; i++) { var c = i; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; TC[i] = c >>> 0; }
+  function crc(b) { var c = 0xFFFFFFFF; for (var i = 0; i < b.length; i++) c = TC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+  function esc(s) { return String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function col(i) { return String.fromCharCode(65 + i); }
+  /* Estilos: 0 normal, 1 título, 2 encabezado, 3 número, 4 porcentaje, 5 mes, 6 número en negrita, 7 texto en negrita, 8 porcentaje editable, 9 nota */
+  var ESTILOS = '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="mmm\\ yyyy"/><numFmt numFmtId="165" formatCode="0.0%"/></numFmts>' +
+    '<fonts count="5"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="14"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><i/><sz val="10"/><color rgb="FF5B6270"/><name val="Calibri"/></font></fonts>' +
+    '<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF22345C"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFF6DD"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="10">' +
+    [[0, 0, 0], [0, 1, 0], [0, 2, 2], [3, 0, 0], [165, 0, 0], [164, 0, 0], [3, 3, 0], [0, 3, 0], [165, 0, 3], [0, 4, 0]].map(function (x) { return '<xf numFmtId="' + x[0] + '" fontId="' + x[1] + '" fillId="' + x[2] + '" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1"/>'; }).join('') + '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  /* Celda: texto, número o {v, s, f}: valor, estilo y fórmula */
+  function hoja(h) {
+    return '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' + (h.fijas ? '<sheetViews><sheetView workbookViewId="0"><pane ySplit="' + h.fijas + '" topLeftCell="A' + (h.fijas + 1) + '" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' : '') +
+      '<cols>' + h.anchos.map(function (a, i) { return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + a + '" customWidth="1"/>'; }).join('') + '</cols><sheetData>' + h.filas.map(function (f, r) {
+        return '<row r="' + (r + 1) + '">' + f.map(function (c, i) {
+          if (c === null || c === undefined || c === '') return ''; if (typeof c !== 'object') c = { v: c };
+          var a = '<c r="' + col(i) + (r + 1) + '" s="' + (c.s || 0) + '"';
+          return typeof c.v === 'number' ? a + '>' + (c.f ? '<f>' + esc(c.f) + '</f>' : '') + '<v>' + c.v + '</v></c>' : a + ' t="inlineStr"><is><t xml:space="preserve">' + esc(c.v) + '</t></is></c>';
+        }).join('') + '</row>'; }).join('') + '</sheetData></worksheet>';
+  }
+  function zip(arch) {
+    var T = new TextEncoder(), p = [], dir = [], pos = 0, n = 0;
+    function cab(firma, a, extra) { var v = new DataView(new ArrayBuffer(firma === 0x04034b50 ? 30 : 46)), o = 4; v.setUint32(0, firma, true); if (firma === 0x02014b50) { v.setUint16(4, 20, true); o = 6; }
+      v.setUint16(o, 20, true); v.setUint16(o + 2, 0x0800, true); v.setUint16(o + 4, 0, true); v.setUint16(o + 6, 0, true); v.setUint16(o + 8, 0x21, true); v.setUint32(o + 10, a.c, true); v.setUint32(o + 14, a.d.length, true); v.setUint32(o + 18, a.d.length, true); v.setUint16(o + 22, a.n.length, true); if (extra !== undefined) v.setUint32(42, extra, true); return new Uint8Array(v.buffer); }
+    Object.keys(arch).forEach(function (k) { var d = T.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' + arch[k]), a = { n: T.encode(k), d: d, c: crc(d) }, h = cab(0x04034b50, a); p.push(h, a.n, d); dir.push(cab(0x02014b50, a, pos), a.n); pos += h.length + a.n.length + d.length; n++; });
+    var td = dir.reduce(function (s, x) { return s + x.length; }, 0), f = new DataView(new ArrayBuffer(22)); f.setUint32(0, 0x06054b50, true); f.setUint16(8, n, true); f.setUint16(10, n, true); f.setUint32(12, td, true); f.setUint32(16, pos, true);
+    var t = p.concat(dir, [new Uint8Array(f.buffer)]), o = new Uint8Array(pos + td + 22), q = 0; t.forEach(function (x) { o.set(x, q); q += x.length; }); return o;
+  }
+  function libro(hojas) {
+    var X = 'http://schemas.openxmlformats.org/', a = {};
+    a['[Content_Types].xml'] = '<Types xmlns="' + X + 'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' + hojas.map(function (h, i) { return '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'; }).join('') + '</Types>';
+    a['_rels/.rels'] = '<Relationships xmlns="' + X + 'package/2006/relationships"><Relationship Id="rId1" Type="' + X + 'officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+    a['xl/workbook.xml'] = '<workbook xmlns="' + X + 'spreadsheetml/2006/main" xmlns:r="' + X + 'officeDocument/2006/relationships"><sheets>' + hojas.map(function (h, i) { return '<sheet name="' + esc(h.nombre) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>'; }).join('') + '</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>';
+    a['xl/_rels/workbook.xml.rels'] = '<Relationships xmlns="' + X + 'package/2006/relationships">' + hojas.map(function (h, i) { return '<Relationship Id="rId' + (i + 1) + '" Type="' + X + 'officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>'; }).join('') + '<Relationship Id="rId' + (hojas.length + 1) + '" Type="' + X + 'officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+    a['xl/styles.xml'] = ESTILOS; hojas.forEach(function (h, i) { a['xl/worksheets/sheet' + (i + 1) + '.xml'] = hoja(h); }); return zip(a);
+  }
+  /* Primer día del mes en el calendario de Excel */
+  function mes(k) { return Math.round(Date.UTC(Math.floor(k / 12), k % 12, 1) / 864e5) + 25569; }
+  return { libro: libro, mes: mes };
+})();
+/* Pantalla del simulador. Los datos de la persona solo viven en estas variables: no se guardan ni se envían */
+(function () {
+  /* APP: la misma pantalla dentro del diseño común de aplicaciones (app/build.py) */
+  var D = document, $ = function (i) { return D.getElementById(i); }, APP = D.body.classList.contains('app'), CP = APP ? '--s2' : '--mint', EJ = [{"k":"papeleria","n":{"es":"Papelería","en":"Stationery store"},"d":{"es":"Temporada escolar en enero y crecimiento parejo","en":"Back-to-school season in January and steady growth"},"y":[6550,5770,4200,3550,3380,3820,4540,4250,3560,3490,3950,4940,7730,6320,4340,3830,4140,4060,4650,4210,4000,3930,4080,5200,7940,6710,4850,4180,3820,4510,4880,4680,4050,4200,4310,5630,9410,7010,5150,4250,4330,4830,5480,5110,4600,4340,4840,5830,9640,7390,5500,4770,4840,4950,6110,5390,5130,4930,5120,6250]},{"k":"ropa","n":{"es":"Tienda de ropa","en":"Clothing store"},"d":{"es":"Pico en diciembre y crecimiento que se frena","en":"December peak and slowing growth"},"y":[2310,1980,2420,2440,2720,2910,2670,2650,2800,3040,3340,5310,2510,2440,2740,2730,3040,3430,3120,3090,3200,3130,3650,5460,2910,2720,3120,3070,3440,3720,3460,3420,3220,3670,3940,6070,2960,2880,3390,3540,3930,3930,3730,3570,3740,3810,3930,6190,3030,3140,3380,3630,4000,3890,3730,3660,3720,3560,4360,6300]},{"k":"caida","n":{"es":"Producto en caída","en":"Declining product"},"d":{"es":"Pierde ventas cada año y tuvo un golpe en 2025","en":"Loses sales every year and took a hit in 2025"},"y":[8500,8170,8340,8170,9200,8320,8590,8420,8210,8400,7970,7410,7760,7980,8160,7550,9210,7750,8210,7830,7970,7850,7120,7640,7370,6560,7180,6920,7900,7420,7500,7650,7530,7070,6960,6520,6480,6320,6720,6820,6160,5400,5990,5600,5430,5110,4780,5140,4990,4850,5310,4940,5430,5610,5600,5320,5020,5050,4850,4650]}], INI = 24264;
+  var E = { k: EJ[0].k, propio: null, a: null, metodo: null, general: 0, mes: Array(12).fill(0), med: 'f' };
+  var T = {
+    es: { m: 'ene feb mar abr may jun jul ago sep oct nov dic'.split(' '), anterior: 'Repetir el año anterior', ritmo: 'Año anterior con el ritmo actual', hw: 'Holt-Winters amortiguado', comb: 'Promedio de ritmo y Holt-Winters',
+      real: 'Venta real', pron: 'Pronóstico', pres: 'Presupuesto', ult: 'Últimos 12 meses', rango: 'Rango', menor: 'Menor error', usado: 'En uso', mesc: 'Mes', dif: 'Diferencia', sint: 'Datos sintéticos', tuyos: 'Tus datos · solo en este navegador',
+      hist: function (a, b, n) { return 'Historia de ' + a + ' a ' + b + ' · ' + n + ' meses'; }, gh: 'Ventas mensuales de toda la historia', gp: 'Los últimos 12 meses: venta real y lo que cada método habría pronosticado', gf: 'Historia, pronóstico de 12 meses y su rango', gb: 'Presupuesto por mes frente al pronóstico, su rango y los últimos 12 meses',
+      t1: function (c, m, x) { return (c === 1 ? 'Se escondieron 12 meses y se pronosticaron solo con los anteriores. ' : 'La prueba se repitió con ' + c + ' puntos de corte: cada vez se escondieron 12 meses y se pronosticaron solo con los anteriores. ') + '«' + m + '» tuvo el menor error: ' + x + ' en promedio.'; },
+      t2: function (x) { return ' Repetir el año anterior falló ' + x + '.'; }, t2p: function (x) { return ' La ventaja es pequeña: repetir el año anterior falló ' + x + '.'; }, t2n: ' En esta serie los modelos no mejoran lo más simple.',
+      t3: function (x) { return ' Con un error de ' + x + ', planea con el rango y no con una sola cifra.'; }, t3u: ' Con un solo corte, toma el resultado como indicio.',
+      sm: function (x) { return 'El método en uso tendió a pronosticar ' + x + ' de más.'; }, sn: function (x) { return 'El método en uso tendió a pronosticar ' + x + ' de menos.'; }, s0: 'El método en uso no se inclinó de forma clara hacia arriba ni hacia abajo.',
+      k1: 'Pronóstico de los próximos 12 meses', k2: 'Frente a los últimos 12 meses', k3: 'Error medio en la prueba', k4: 'Rango del total anual, cerca de 8 de cada 10 veces', k5: 'Presupuesto del año', k6: 'Crecimiento frente a los últimos 12 meses', k7: 'Diferencia con el pronóstico',
+      b0: 'El presupuesto es igual al pronóstico. Mueve los ajustes para probar una meta.', b1: function (x, r, r2) { return 'El presupuesto está ' + x + ' del pronóstico. Cabe en el rango (± ' + r + '): la historia no lo descarta.' + (r2 > .2 ? ' Pero el rango es tan amplio que caber en él dice poco: conviene revisarlo cada mes.' : ''); }, b2: function (x, r) { return 'El presupuesto está ' + x + ' del pronóstico y se sale del rango (± ' + r + '). La historia no alcanza para explicarlo: necesita un plan que lo sustente, como clientes, productos o precios nuevos.'; }, b3: function (x, r) { return 'El presupuesto está ' + x + ' del pronóstico y se sale del rango (± ' + r + '). Es más prudente de lo que sugiere la historia: revisa si deja ventas sin planear.'; },
+      arriba: function (x) { return x + ' por encima'; }, abajo: function (x) { return x + ' por debajo'; }, aj: function (m) { return 'Ajuste de ' + m + ', en porcentaje'; }, total: 'Total',
+      e: { vacio: 'No hay datos para leer. Pega dos columnas: mes y venta.', columnas: function (r) { return 'La fila ' + r.fila + ' tiene más de dos columnas. Deja solo el mes y la venta.'; }, fecha: function (r) { return 'No se reconoce el mes en la fila ' + r.fila + ': «' + r.texto + '». Usa, por ejemplo, 2026-01 o ene 2026.'; }, sinvalor: function (r) { return 'Falta la venta en la fila ' + r.fila + '. Si no hubo ventas, escribe 0.'; }, numero: function (r) { return 'No se reconoce la cifra de la fila ' + r.fila + ': «' + r.texto + '».'; }, hueco: function (r) { return 'Falta ' + r.mesT + '. La historia debe tener todos los meses seguidos.'; }, negativo: function (r) { return 'La venta de ' + r.mesT + ' es negativa. El simulador trabaja con ventas de cero en adelante.'; }, corta: function (r) { return 'Hay ' + r.n + (r.n === 1 ? ' mes' : ' meses') + ' y se necesitan ' + r.min + ': 24 para aprender y 12 para probar.'; }, ceros: 'Hay 12 meses seguidos sin ventas al inicio o al final: no hay con qué comparar.', archivo: 'No se pudo leer el archivo. Guárdalo como CSV o copia las dos columnas y pégalas aquí.' },
+      ok: function (n, a, b) { return 'Listo: ' + n + ' meses, de ' + a + ' a ' + b + '.'; }, rep: ' Los meses repetidos se sumaron.', rec: ' Se usaron los últimos 120 meses.', curso: function (m) { return ' ' + m + ' no ha terminado: si su venta está incompleta, quítalo.'; },
+      ap: { k: [['Próximos 12 meses', 'en la unidad de tus datos'], ['Crecimiento', 'frente a los últimos 12'], ['Error en la prueba', 'menos es mejor'], ['Rango del año', 'cerca de 8 de cada 10 veces']], t: { f: ['Historia y pronóstico', 'Venta mensual. La franja es el rango del pronóstico.'], c: ['Cada mes frente al año anterior', 'Venta mensual pronosticada y venta de los últimos 12 meses.'], e: ['La prueba: 12 meses pronosticados sin verlos', 'Venta real y lo que el método elegido habría dicho.'], r: ['Los próximos 12 meses, de cerca', 'Venta mensual. La franja es el rango del pronóstico.'] },
+        l: function (v, g) { return 'En los próximos 12 meses se venderían ' + v + ', ' + g + ' que en los últimos 12.'; }, mas: function (x) { return x + ' más'; }, men: function (x) { return x + ' menos'; }, ig: 'lo mismo', l2: function (a, b, m, e) { return 'Lo más probable es que el total quede entre ' + a + ' y ' + b + '. Método: ' + m.charAt(0).toLowerCase() + m.slice(1) + ', con un error medio de ' + e + ' en la prueba.'; }, p: [['Presupuesto del año', 'con los ajustes'], ['Crecimiento', 'frente a los últimos 12 meses'], ['Diferencia', 'frente al pronóstico']], propia: 'Mis datos', serie: 'Serie', metodo: 'Método', per: function (a, b) { return 'Historia de ' + a + ' a ' + b; } },
+      arch: 'presupuesto-simulado', h: ['Presupuesto', 'Historia', 'Prueba', 'Léeme'], x: { tit: 'Presupuesto de 12 meses', gen: 'Ajuste general', met: 'Método', orig: 'Origen de los datos', propio: 'Datos cargados por la persona', ant: 'Mismo mes, año anterior', bajo: 'Rango bajo', alto: 'Rango alto', ajm: 'Ajuste del mes', vta: 'Venta', err: 'Error medio', ses: 'Sesgo', cortes: 'Puntos de corte', crec: 'Crecimiento frente a los últimos 12 meses',
+        nota: ['Las celdas amarillas se pueden cambiar: el presupuesto se recalcula con sus fórmulas.', 'Rango: pronóstico ± 2,25 veces el error medio de la prueba. Contiene cerca de 8 de cada 10 meses.', 'El rango de cada mes no se suma: el del total anual se calcula aparte, con el mismo factor.', 'El simulador no conoce promociones, precios, festivos ni faltantes de inventario.', 'Hecho con el simulador de pronóstico y presupuesto de Juan David Cano.'] } },
+    en: { m: 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '), anterior: 'Repeat last year', ritmo: 'Last year at the current pace', hw: 'Damped Holt-Winters', comb: 'Average of pace and Holt-Winters',
+      real: 'Actual sales', pron: 'Forecast', pres: 'Budget', ult: 'Last 12 months', rango: 'Range', menor: 'Lowest error', usado: 'In use', mesc: 'Month', dif: 'Difference', sint: 'Synthetic data', tuyos: 'Your data · only in this browser',
+      hist: function (a, b, n) { return 'History from ' + a + ' to ' + b + ' · ' + n + ' months'; }, gh: 'Monthly sales over the full history', gp: 'The last 12 months: actual sales and what each method would have forecast', gf: 'History, 12-month forecast and its range', gb: 'Monthly budget against the forecast, its range and the last 12 months',
+      t1: function (c, m, x) { return (c === 1 ? 'Twelve months were hidden and forecast using only the earlier ones. ' : 'The test was repeated from ' + c + ' starting points: each time, 12 months were hidden and forecast using only the earlier ones. ') + '“' + m + '” had the lowest error: ' + x + ' on average.'; },
+      t2: function (x) { return ' Repeating last year missed by ' + x + '.'; }, t2p: function (x) { return ' The advantage is small: repeating last year missed by ' + x + '.'; }, t2n: ' For this series, the models do not beat the simplest option.',
+      t3: function (x) { return ' With an error of ' + x + ', plan with the range rather than a single figure.'; }, t3u: ' With a single starting point, treat the result as a hint.',
+      sm: function (x) { return 'The method in use tended to over-forecast by ' + x + '.'; }, sn: function (x) { return 'The method in use tended to under-forecast by ' + x + '.'; }, s0: 'The method in use showed no clear lean up or down.',
+      k1: 'Forecast for the next 12 months', k2: 'Against the last 12 months', k3: 'Average error in the test', k4: 'Range for the annual total, about 8 times out of 10', k5: 'Budget for the year', k6: 'Growth over the last 12 months', k7: 'Difference from the forecast',
+      b0: 'The budget equals the forecast. Move the adjustments to try out a target.', b1: function (x, r, r2) { return 'The budget is ' + x + ' the forecast. It fits within the range (± ' + r + '): history does not rule it out.' + (r2 > .2 ? ' But the range is so wide that fitting inside it says little: review it every month.' : ''); }, b2: function (x, r) { return 'The budget is ' + x + ' the forecast and falls outside the range (± ' + r + '). History alone does not explain it: it needs a plan behind it, such as new customers, products or prices.'; }, b3: function (x, r) { return 'The budget is ' + x + ' the forecast and falls outside the range (± ' + r + '). It is more cautious than history suggests: check whether it leaves sales unplanned.'; },
+      arriba: function (x) { return x + ' above'; }, abajo: function (x) { return x + ' below'; }, aj: function (m) { return 'Adjustment for ' + m + ', in percent'; }, total: 'Total',
+      e: { vacio: 'There is no data to read. Paste two columns: month and sales.', columnas: function (r) { return 'Row ' + r.fila + ' has more than two columns. Keep only the month and the sales.'; }, fecha: function (r) { return 'The month in row ' + r.fila + ' was not recognized: “' + r.texto + '”. Use, for example, 2026-01 or Jan 2026.'; }, sinvalor: function (r) { return 'Row ' + r.fila + ' has no sales figure. If there were no sales, enter 0.'; }, numero: function (r) { return 'The figure in row ' + r.fila + ' was not recognized: “' + r.texto + '”.'; }, hueco: function (r) { return r.mesT + ' is missing. The history needs every month in sequence.'; }, negativo: function (r) { return 'Sales for ' + r.mesT + ' are negative. The simulator works with sales of zero or more.'; }, corta: function (r) { return 'There ' + (r.n === 1 ? 'is 1 month' : 'are ' + r.n + ' months') + ' and ' + r.min + ' are needed: 24 to learn from and 12 to test.'; }, ceros: 'There are 12 straight months without sales at the start or the end, so there is nothing to compare.', archivo: 'The file could not be read. Save it as CSV, or copy the two columns and paste them here.' },
+      ok: function (n, a, b) { return 'Done: ' + n + ' months, from ' + a + ' to ' + b + '.'; }, rep: ' Repeated months were added together.', rec: ' The last 120 months were used.', curso: function (m) { return ' ' + m + ' is not over yet: if its sales are incomplete, remove it.'; },
+      ap: { k: [['Next 12 months', 'in the unit of your data'], ['Growth', 'over the last 12'], ['Test error', 'lower is better'], ['Range for the year', 'about 8 times out of 10']], t: { f: ['History and forecast', 'Monthly sales. The band is the forecast range.'], c: ['Each month against last year', 'Forecast monthly sales and sales over the last 12 months.'], e: ['The test: 12 months forecast without seeing them', 'Actual sales and what the chosen method would have said.'], r: ['The next 12 months, up close', 'Monthly sales. The band is the forecast range.'] },
+        l: function (v, g) { return 'Sales over the next 12 months would reach ' + v + ', ' + g + ' the last 12.'; }, mas: function (x) { return x + ' above'; }, men: function (x) { return x + ' below'; }, ig: 'the same as', l2: function (a, b, m, e) { return 'The total will most likely land between ' + a + ' and ' + b + '. Method: ' + m.charAt(0).toLowerCase() + m.slice(1) + ', with an average error of ' + e + ' in the test.'; }, p: [['Budget for the year', 'with the adjustments'], ['Growth', 'over the last 12 months'], ['Difference', 'from the forecast']], propia: 'My data', serie: 'Series', metodo: 'Method', per: function (a, b) { return 'History from ' + a + ' to ' + b; } },
+      arch: 'budget-simulation', h: ['Budget', 'History', 'Test', 'Read me'], x: { tit: '12-month budget', gen: 'Overall adjustment', met: 'Method', orig: 'Data source', propio: 'Data loaded by the user', ant: 'Same month, last year', bajo: 'Range low', alto: 'Range high', ajm: 'Month adjustment', vta: 'Sales', err: 'Average error', ses: 'Bias', cortes: 'Starting points', crec: 'Growth over the last 12 months',
+        nota: ['Yellow cells can be changed: the budget recalculates through its formulas.', 'Range: forecast ± 2.25 times the average test error. It contains about 8 out of 10 months.', 'Monthly ranges do not add up: the range for the annual total is calculated separately, with the same factor.', 'The simulator does not know about promotions, prices, holidays or stockouts.', 'Made with Juan David Cano’s forecast and budget simulator.'] } } };
+  function L() { return D.documentElement.lang.slice(0, 2) === 'en' ? 'en' : 'es'; } function t() { return T[L()]; } function loc() { return L() === 'en' ? 'en-US' : 'es-CO'; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function mesT(k) { return t().m[k % 12] + ' ' + Math.floor(k / 12); }
+  function dec() { var m = Math.max.apply(null, E.a.y); return m < 10 ? 2 : m < 100 ? 1 : 0; }
+  function n(v, d) { d = d === undefined ? dec() : d; return v.toLocaleString(loc(), { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always' }); }
+  function corto(v) { var a = Math.abs(v); return a >= 1e9 ? n(v / 1e6, 0) + ' M' : a >= 1e6 ? n(v / 1e6, a < 1e7 ? 1 : 0) + ' M' : a >= 1e5 ? n(v / 1e3, 0) + (L() === 'en' ? 'k' : ' mil') : n(v, a && a < 10 && a % 1 ? (a < 1 ? 2 : 1) : 0); }
+  function pc(v, d) { d = d === undefined ? 1 : d; var r = +(v * 100).toFixed(d); return n(r === 0 ? 0 : r, d) + (L() === 'en' ? '%' : '\u00a0%'); }
+  function sig(v) { return (+(v * 100).toFixed(1) > 0 ? '+' : '') + pc(v).replace('-', '−'); }
+  function ejemplo() { return EJ.filter(function (e) { return e.k === E.k; })[0]; }
+  function M(k) { return E.a.prueba.metodos[k || E.metodo]; }
+  function F() { return E.a.pron[E.metodo]; }
+  function B() { return Motor.presupuesto(F(), E.general, E.mes); }
+
+  /* ---------- Gráfico de líneas: se dibuja al ancho disponible, para que el texto no se encoja en el celular ---------- */
+  function grafico(id, g) {
+    var c = $(id), svg = c.querySelector('svg'), tip = c.querySelector('.gr-tip'), W = Math.max(260, c.clientWidth), H = APP && c.clientHeight || (W < 520 ? 230 : g.alto || 290), l = 52, r = 14, a = 12, b = 28, N = g.meses.length, mx = 0;
+    g.series.forEach(function (s) { s.v.forEach(function (v) { if (v !== null) mx = Math.max(mx, v); }); }); if (g.banda) g.banda.alto.forEach(function (v) { if (v !== null) mx = Math.max(mx, v); });
+    var bruto = mx / 4 || 1, p10 = Math.pow(10, Math.floor(Math.log10(bruto))), paso = [1, 2, 2.5, 3, 4, 5, 10].map(function (x) { return x * p10; }).filter(function (x) { return x >= bruto * .999; })[0], top = Math.ceil(mx / paso) * paso || 1;
+    function X(i) { return l + (N === 1 ? 0 : i * (W - l - r) / (N - 1)); } function Y(v) { return a + (1 - v / top) * (H - a - b); }
+    var s = ''; for (var v = 0; v <= top * 1.001; v += paso) s += '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="var(--line)"/><text x="' + (l - 8) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + corto(v) + '</text>';
+    var cada = N > 24 ? 12 : W < 520 ? 2 : 1, hueco = Math.ceil(44 / ((W - l - r) / (N / 12)));
+    /* En la aplicación cada rótulo se mide: solo entra si cabe */
+    if (APP) { var fin = -99; g.meses.forEach(function (k, i) { if (N > 24 && k % 12) return; var q = N > 24 ? '' + Math.floor(k / 12) : t().m[k % 12], m = App.mide(q) / 2, x = Math.min(Math.max(X(i), l + (i ? m : m - 8)), W - m - 1); if (x - m < fin) return; fin = x + m + 10; s += '<text x="' + x.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + q + '</text>'; }); }
+    else g.meses.forEach(function (k, i) { if (N > 24 ? k % 12 === 0 && (Math.floor(k / 12) % Math.max(1, hueco) === 0) : i % cada === 0) s += '<text x="' + X(i) + '" y="' + (H - 8) + '" text-anchor="' + (i === 0 ? 'start' : i === N - 1 ? 'end' : 'middle') + '">' + (N > 24 ? Math.floor(k / 12) : t().m[k % 12]) + '</text>'; });
+    if (g.corte !== undefined) s += '<line x1="' + X(g.corte) + '" x2="' + X(g.corte) + '" y1="' + a + '" y2="' + (H - b) + '" stroke="var(--line-strong)" stroke-dasharray="3 4"/>' + (APP ? '<text class="et" x="' + (X(g.corte) + 8) + '" y="' + (a + 10) + '">' + t().pron + '</text>' : '');
+    if (g.banda) { var up = [], dn = []; g.banda.alto.forEach(function (v, i) { if (v !== null) { up.push(X(i) + ' ' + Y(v)); dn.unshift(X(i) + ' ' + Y(g.banda.bajo[i])); } }); s += '<path d="M' + up.concat(dn).join('L') + 'Z" fill="var(--grad-a)" opacity=".18"/>'; }
+    g.series.forEach(function (q) { var d = '', on = false; q.v.forEach(function (v, i) { if (v === null) { on = false; return; } d += (on ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); on = true; }); s += '<path d="' + d + '" fill="none" stroke="var(' + q.c + ')" stroke-width="' + (APP ? 2.5 : 2) + '" stroke-linejoin="round" stroke-linecap="round"' + (q.guion ? ' stroke-dasharray="6 5"' : '') + '/>'; });
+    s += '<g class="cr" opacity="0"><line y1="' + a + '" y2="' + (H - b) + '" stroke="var(--line-strong)"/>' + g.series.map(function (q) { return '<circle r="4.5" fill="var(' + q.c + ')" stroke="var(--panel)" stroke-width="2"/>'; }).join('') + '</g>';
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('height', H); svg.setAttribute('aria-label', g.titulo); svg.innerHTML = s;
+    var ley = c.parentNode.querySelector('.ley'); ley.innerHTML = g.series.map(function (q) { return '<span><i style="background:var(' + q.c + ')"></i>' + esc(q.n) + '</span>'; }).join('') + (g.banda ? '<span><i class="ba franja"></i>' + t().rango + '</span>' : ''); ley.hidden = g.series.length < 2;
+    var cr = svg.querySelector('.cr');
+    function fuera() { tip.style.opacity = 0; cr.setAttribute('opacity', 0); }
+    svg.onpointermove = svg.onpointerdown = function (e) {
+      var q = svg.getBoundingClientRect(), i = Math.max(0, Math.min(N - 1, Math.round((e.clientX - q.left - l) / ((W - l - r) / (N - 1)))));
+      cr.setAttribute('opacity', 1); cr.children[0].setAttribute('x1', X(i)); cr.children[0].setAttribute('x2', X(i)); var x = '<b>' + mesT(g.meses[i]) + '</b>';
+      g.series.forEach(function (z, j) { var o = cr.children[j + 1], v = z.v[i]; o.setAttribute('opacity', v === null ? 0 : 1); if (v !== null) { o.setAttribute('cx', X(i)); o.setAttribute('cy', Y(v)); if (!(z.puente === i)) x += '<br>' + esc(z.n) + ': ' + n(v); } });
+      if (g.banda && g.banda.alto[i] !== null && i !== g.corte) x += '<br>' + t().rango + ': ' + n(g.banda.bajo[i]) + ' – ' + n(g.banda.alto[i]);
+      tip.innerHTML = x; tip.style.opacity = 1; var w = tip.offsetWidth; tip.style.transform = 'translate(' + Math.min(Math.max(0, X(i) + (X(i) > W / 2 ? -w - 14 : 14)), W - w) + 'px,8px)';
+    };
+    svg.onpointerleave = svg.onpointercancel = fuera;
+  }
+  function tabla(id, cab, filas, pie) { var c = $(id); c.innerHTML = '<thead><tr>' + cab.map(function (x, i) { return '<th scope="col"' + (i ? ' class="num"' : '') + '>' + esc(x) + '</th>'; }).join('') + '</tr></thead><tbody>' + filas.map(function (f) { return '<tr>' + f.map(function (x, i) { return i ? '<td class="num">' + x + '</td>' : '<th scope="row">' + esc(x) + '</th>'; }).join('') + '</tr>'; }).join('') + '</tbody>' + (pie || ''); }
+  /* En la aplicación: rótulo, cifra y nota. on: clave elegida; entonces son botones que cambian el gráfico */
+  function cifras(id, a, on) { var f = D.activeElement && D.activeElement.closest && D.activeElement.closest('#' + id + ' [data-med]'); f = f && f.dataset.med; $(id).innerHTML = a.map(function (x) { var c = '<span>' + esc(x[1]) + '</span><b>' + x[0] + '</b><span class="dl"><small>' + esc(x[2]) + '</small></span>'; return on ? '<button type="button" class="kpi" data-med="' + x[3] + '" aria-pressed="' + (x[3] === on) + '">' + c + '</button>' : '<div class="kpi">' + c + '</div>'; }).join(''); if (f) $(id).querySelector('[data-med="' + f + '"]').focus(); }
+  function decir(id, s) { if (!APP) { texto(id, s); return; } var k = s.indexOf('. '); $(id).innerHTML = '<b>' + esc(k < 0 ? s : s.slice(0, k + 1)) + '</b>' + (k < 0 ? '' : '<p>' + esc(s.slice(k + 2)) + '</p>'); }
+  function kpis(id, a) { $(id).innerHTML = a.map(function (x) { return '<div class="kpi"><b>' + x[0] + '</b><span>' + esc(x[1]) + '</span></div>'; }).join(''); }
+  function banda(f) { var r = Math.min(1, M().rango); return { bajo: f.map(function (v) { return v * (1 - r); }), alto: f.map(function (v) { return v * (1 + M().rango); }) }; }
+  function texto(id, s) { $(id).textContent = s; }
+
+  /* ---------- Pintar ---------- */
+  function sellos() { var p = E.k === 'propio'; D.querySelectorAll('.origen').forEach(function (o) { o.className = 'origen estado ' + (p ? 'uso' : 'sint'); o.textContent = p ? t().tuyos : t().sint; }); }
+  function pintarDatos() {
+    var a = E.a, N = a.y.length, m = a.y.map(function (_, i) { return a.ini + i; }); D.querySelectorAll('#ejemplos input').forEach(function (i) { i.checked = i.value === (E.abierto ? 'propio' : E.k); }); $('propios').hidden = !(E.abierto || E.k === 'propio');
+    decir('datosNota', (E.k === 'propio' ? '' : ejemplo().n[L()] + ': ' + ejemplo().d[L()].charAt(0).toLowerCase() + ejemplo().d[L()].slice(1) + '. ') + t().hist(mesT(m[0]), mesT(m[N - 1]), N));
+    if (APP) { texto('vPer', t().ap.per(mesT(m[0]), mesT(m[N - 1]))); $('serieS').innerHTML = EJ.map(function (e) { return '<option value="' + e.k + '">' + esc(e.n[L()]) + '</option>'; }).join('') + '<option value="propio">' + t().ap.propia + '</option>'; $('serieS').value = E.k; }
+    grafico('gHist', { meses: m, titulo: t().gh, series: [{ v: a.y, c: '--text-dim', n: t().real }] }); tabla('tHist', [t().mesc, t().real], a.y.map(function (v, i) { return [mesT(m[i]), n(v)]; }));
+  }
+  function pintarPrueba() {
+    var p = E.a.prueba, u = p.ultimo, mx = Math.max.apply(null, Motor.METODOS.map(function (k) { return p.metodos[k].error; })) || 1, foco = D.activeElement && D.activeElement.name === 'metodo';
+    $('metodos').innerHTML = p.orden.map(function (k, i) { var e = p.metodos[k].error; return '<label class="met"><input type="radio" name="metodo" value="' + k + '"' + (k === E.metodo ? ' checked' : '') + '><span class="met-n">' + esc(t()[k]) + (i === 0 ? ' <em>' + t().menor + '</em>' : '') + '</span><span class="met-v">' + pc(e) + '</span><span class="met-b" aria-hidden="true"><i style="width:' + Math.max(1.5, e / mx * 100) + '%"></i></span></label>'; }).join('');
+    if (foco) D.querySelector('#metodos input:checked').focus();
+    var b = p.orden[0], e = p.metodos[b].error, ea = p.metodos.anterior.error, x = t().t1(p.cortes, t()[b], pc(e)); x += b === 'anterior' ? t().t2n : (ea - e) / (ea || 1) < .1 ? t().t2p(pc(ea)) : t().t2(pc(ea)); if (e > .12) x += t().t3(pc(e)); if (p.cortes === 1) x += t().t3u;
+    /* En la aplicación va primero el resultado y después cómo se probó */
+    if (APP) { var h = x.indexOf('. ') + 2, z = x.indexOf('. ', h) + 1; $('pruebaTexto').innerHTML = '<b>' + esc(z ? x.slice(h, z) : x.slice(h)) + '</b><p>' + esc(x.slice(0, h) + (z ? x.slice(z + 1) : '')) + '</p>'; $('metodoS').innerHTML = p.orden.map(function (k) { return '<option value="' + k + '">' + esc(t()[k]) + '</option>'; }).join(''); $('metodoS').value = E.metodo; D.querySelectorAll('#metDesc [data-met]').forEach(function (z) { z.hidden = z.getAttribute('data-met') !== E.metodo; }); }
+    else texto('pruebaTexto', x);
+    var s = M().sesgo; texto('sesgoTexto', Math.abs(s) < .02 ? t().s0 : s > 0 ? t().sm(pc(s)) : t().sn(pc(-s)));
+    var m = u.real.map(function (_, i) { return E.a.ini + u.corte + i; });
+    grafico('gPrueba', { meses: m, titulo: t().gp, alto: 300, series: [{ v: u.real, c: '--text-dim', n: t().real }, { v: u.f[E.metodo], c: '--grad-a', n: t()[E.metodo] }] });
+    tabla('tPrueba', [t().mesc, t().real].concat(Motor.METODOS.map(function (k) { return t()[k]; })), m.map(function (k, i) { return [mesT(k), n(u.real[i])].concat(Motor.METODOS.map(function (q) { return n(u.f[q][i]); })); }));
+  }
+  function pintarPronostico() {
+    var a = E.a, f = F(), N = a.y.length, h = Math.min(N, 36), y = a.y.slice(-h), sf = Motor.suma(f), nul = Array(h - 1).fill(null), R = M().rango, b = banda(f), u = y[h - 1], m = [];
+    for (var i = 0; i < h + 12; i++) m.push(a.ini + N - h + i);
+    if (APP) pintarInicio(a, f, sf, b, R, m, y, u, h, nul); else grafico('gPron', { meses: m, titulo: t().gf, alto: 330, corte: h - 1, banda: { bajo: nul.concat([u], b.bajo), alto: nul.concat([u], b.alto) }, series: [{ v: y.concat(Array(12).fill(null)), c: '--text-dim', n: t().real }, { v: nul.concat([u], f), c: '--grad-a', n: t().pron, puente: h - 1 }] });
+    if (APP) return;
+    kpis('kPron', [[n(sf), t().k1], [sig(sf / a.ultimos12 - 1), t().k2], [pc(M().error), t().k3], [n(sf * (1 - Math.min(1, R))) + ' – ' + n(sf * (1 + R)), t().k4]]);
+    texto('pronMetodo', t()[E.metodo]); tabla('tPron', [t().mesc, t().pron, t().rango], f.map(function (v, i) { return [mesT(a.ini + N + i), n(v), n(b.bajo[i]) + ' – ' + n(b.alto[i])]; }));
+  }
+  /* Aplicación: la respuesta, cuatro cifras y el gráfico de la que se elija */
+  function pintarInicio(a, f, sf, b, R, m, y, u, h, nul) {
+    var N = a.y.length, g = sf / a.ultimos12 - 1, x = t().ap, lo = n(sf * (1 - Math.min(1, R))), hi = n(sf * (1 + R)), p = a.prueba.ultimo, k = E.med, s = m.slice(-12);
+    $('pronTexto').innerHTML = '<b>' + esc(x.l(n(sf), Math.abs(g) < .0005 ? x.ig : g > 0 ? x.mas(pc(g)) : x.men(pc(-g)))) + '</b><p>' + esc(x.l2(lo, hi, t()[E.metodo], pc(M().error))) + '</p>';
+    cifras('kPron', [[n(sf)].concat(x.k[0], 'f'), [sig(g)].concat(x.k[1], 'c'), [pc(M().error)].concat(x.k[2], 'e'), ['± ' + pc(R, 0)].concat(x.k[3], 'r')], k); texto('pronTit', x.t[k][0]); texto('pronSub', x.t[k][1]);
+    grafico('gPron', k === 'f' ? { meses: m, titulo: t().gf, corte: h - 1, banda: { bajo: nul.concat([u], b.bajo), alto: nul.concat([u], b.alto) }, series: [{ v: y.concat(Array(12).fill(null)), c: '--text-dim', n: t().real }, { v: nul.concat([u], f), c: '--grad-a', n: t().pron, puente: h - 1 }] }
+      : k === 'c' ? { meses: s, titulo: x.t.c[0], series: [{ v: a.y.slice(-12), c: '--text-dim', n: t().ult }, { v: f, c: '--grad-a', n: t().pron }] }
+      : k === 'e' ? { meses: p.real.map(function (_, i) { return a.ini + p.corte + i; }), titulo: t().gp, series: [{ v: p.real, c: '--text-dim', n: t().real }, { v: p.f[E.metodo], c: '--grad-a', n: t()[E.metodo] }] }
+      : { meses: s, titulo: x.t.r[0], banda: b, series: [{ v: f, c: '--grad-a', n: t().pron }] });
+    tabla('tPron', [t().mesc, t().pron, t().rango], f.map(function (v, i) { return [mesT(a.ini + N + i), n(v), n(b.bajo[i]) + ' – ' + n(b.alto[i])]; }));
+  }
+  function filasPres() {
+    var a = E.a, N = a.y.length, f = F(), b = banda(f);
+    tabla('tPres', [t().mesc, t().ult, t().pron, t().rango, L() === 'en' ? 'Adjustment %' : 'Ajuste %', t().pres], f.map(function (v, i) { var k = a.ini + N + i; return [mesT(k), n(a.y[N - 12 + i]), n(v), n(b.bajo[i]) + ' – ' + n(b.alto[i]), '<input type="number" step="1" min="-100" max="500" inputmode="decimal" data-i="' + i + '" value="' + +(E.mes[i] * 100).toFixed(2) + '" aria-label="' + esc(t().aj(mesT(k))) + '">', '<b data-b="' + i + '"></b>']; }),
+      '<tfoot><tr><th scope="row">' + t().total + '</th><td class="num">' + n(a.ultimos12) + '</td><td class="num">' + n(Motor.suma(f)) + '</td><td class="num">' + n(Motor.suma(f) * (1 - Math.min(1, M().rango))) + ' – ' + n(Motor.suma(f) * (1 + M().rango)) + '</td><td></td><td class="num"><b id="presTotal"></b></td></tr></tfoot>');
+  }
+  /* Todo lo que cambia al mover un ajuste, sin rehacer la tabla para no perder el foco. quien: campo que se está escribiendo */
+  function pintarPresupuesto(quien) {
+    var a = E.a, N = a.y.length, f = F(), b = B(), sb = Motor.suma(b), sf = Motor.suma(f), d = sf ? sb / sf - 1 : 0, g = sb / a.ultimos12 - 1, R = M().rango, bd = banda(f);
+    b.forEach(function (v, i) { D.querySelector('[data-b="' + i + '"]').textContent = n(v); }); texto('presTotal', n(sb));
+    if (quien !== 'general') $('general').value = +(E.general * 100).toFixed(1); $('generalR').value = E.general * 100; if (quien !== 'crece') $('crece').value = +(g * 100).toFixed(1);
+    if (APP) cifras('kPres', [n(sb), sig(g), sig(d)].map(function (z, i) { return [z].concat(t().ap.p[i]); })); else kpis('kPres', [[n(sb), t().k5], [sig(g), t().k6], [sig(d), t().k7]]);
+    var cero = Math.abs(d) < .0005, dentro = Math.abs(d) <= R, r = pc(R), q = d > 0 ? t().arriba(pc(d)) : t().abajo(pc(-d)); decir('presTexto', cero ? t().b0 : dentro ? t().b1(q, r, R) : d > 0 ? t().b2(q, r) : t().b3(q, r)); $('presNota').style.setProperty('--sec-accent', cero || dentro ? 'var(--cyan)' : 'var(--red)');
+    grafico('gPres', { meses: f.map(function (_, i) { return a.ini + N + i; }), titulo: t().gb, alto: 300, banda: bd, series: [{ v: a.y.slice(-12), c: '--text-dim', n: t().ult }, { v: f, c: '--grad-a', n: t().pron, guion: 1 }, { v: b, c: CP, n: t().pres }] });
+  }
+  function pintar() { sellos(); pintarDatos(); pintarPrueba(); pintarPronostico(); filasPres(); pintarPresupuesto(); }
+  /* Los ejemplos arrancan con un ajuste de 5 % para que se vea la diferencia; los datos propios, en cero */
+  function cargar(k, s) { E.k = k; E.a = Motor.analizar(s); E.metodo = E.a.mejor; E.general = k === 'propio' ? 0 : .05; E.mes = Array(12).fill(0); pintar(); }
+
+  /* ---------- Datos propios ---------- */
+  var ultimo = null;
+  function aviso() { var x = $('estadoDatos'), r = ultimo; if (!r) { x.textContent = ''; return; } var e = t().e[r.error]; if (r.mes !== undefined) r.mesT = mesT(r.mes); x.className = 'vnote ' + (r.error ? 'mal' : 'bien');
+    x.textContent = r.error ? (typeof e === 'function' ? e(r) : e) : t().ok(r.y.length, mesT(r.ini), mesT(r.ini + r.y.length - 1)) + (r.avisos.repetidos ? t().rep : '') + (r.avisos.recortados ? t().rec : '') + (r.curso ? t().curso(mesT(r.ini + r.y.length - 1)) : ''); }
+  function usar() { ultimo = Motor.leer($('pegar').value, L() === 'en'); if (!ultimo.error) { var h = new Date(); ultimo.curso = ultimo.ini + ultimo.y.length - 1 >= h.getFullYear() * 12 + h.getMonth(); E.propio = { ini: ultimo.ini, y: ultimo.y }; E.abierto = false; cargar('propio', E.propio); } aviso(); $('pegar').setAttribute('aria-invalid', !!ultimo.error); }
+  function elegir(k) { if (k === 'propio') { if (E.propio) { E.abierto = false; cargar('propio', E.propio); } else { E.abierto = true; $('propios').hidden = false; } return; } E.abierto = false; cargar(k, { ini: INI, y: EJ.filter(function (x) { return x.k === k; })[0].y }); }
+  $('ejemplos').addEventListener('change', function (e) { elegir(e.target.value); });
+  $('usar').addEventListener('click', usar);
+  $('archivo').addEventListener('change', function () { var f = this.files[0], c = this; if (!f) return; if (f.size > 2e6 || !/\.(csv|txt|tsv)$/i.test(f.name)) { ultimo = { error: 'archivo' }; aviso(); c.value = ''; return; }
+    f.arrayBuffer().then(function (b) { var x; try { x = new TextDecoder('utf-8', { fatal: true }).decode(b); } catch (e) { x = new TextDecoder('windows-1252').decode(b); } $('pegar').value = x; usar(); }).catch(function () { ultimo = { error: 'archivo' }; aviso(); }); c.value = ''; });
+  /* ---------- Método y ajustes ---------- */
+  function usarMetodo(k) { E.metodo = k; pintarPrueba(); pintarPronostico(); filasPres(); pintarPresupuesto(); }
+  $('metodos').addEventListener('change', function (e) { usarMetodo(e.target.value); });
+  function valor(x, a, b) { var v = parseFloat(x); return isFinite(v) ? Math.min(b, Math.max(a, v)) / 100 : null; }
+  $('general').addEventListener('input', function () { var v = valor(this.value, -100, 500); if (v !== null) { E.general = v; pintarPresupuesto('general'); } });
+  $('generalR').addEventListener('input', function () { E.general = valor(this.value, -100, 500); pintarPresupuesto(); });
+  $('crece').addEventListener('input', function () { var v = valor(this.value, -100, 1000); if (v !== null) { E.general = Motor.ajustePara(v, F(), E.mes, E.a.ultimos12); pintarPresupuesto('crece'); } });
+  $('tPres').addEventListener('input', function (e) { var i = e.target.dataset.i; if (i === undefined) return; var v = valor(e.target.value, -100, 500); E.mes[i] = v === null ? 0 : v; pintarPresupuesto(); });
+  $('limpiar').addEventListener('click', function () { E.general = 0; E.mes = Array(12).fill(0); filasPres(); pintarPresupuesto(); });
+  /* ---------- Descargas ---------- */
+  function bajar(datos, nombre, tipo) { var a = D.createElement('a'), u = URL.createObjectURL(new Blob([datos], { type: tipo })); a.href = u; a.download = nombre; D.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000); }
+  function origen() { return E.k === 'propio' ? t().x.propio : t().sint + ': ' + ejemplo().n[L()]; }
+  function hojas() {
+    var x = t().x, a = E.a, N = a.y.length, f = F(), b = B(), R = M().rango, sf = Motor.suma(f), sb = Motor.suma(b), c = function (v) { return { v: v, s: 2 }; }, o = 7;
+    var P = [[{ v: x.tit, s: 1 }], [{ v: x.orig, s: 7 }, origen()], [{ v: x.met, s: 7 }, t()[E.metodo]], [{ v: x.gen, s: 7 }, { v: E.general, s: 8 }], [{ v: x.crec, s: 7 }, { v: sb / a.ultimos12 - 1, s: 4, f: 'G' + (o + 13) + '/B' + (o + 13) + '-1' }], [], [t().mesc, x.ant, t().pron, x.bajo, x.alto, x.ajm, t().pres].map(c)];
+    f.forEach(function (v, i) { var r = o + 1 + i; P.push([{ v: Excel.mes(a.ini + N + i), s: 5 }, { v: a.y[N - 12 + i], s: 3 }, { v: v, s: 3 }, { v: v * (1 - Math.min(1, R)), s: 3 }, { v: v * (1 + R), s: 3 }, { v: E.mes[i], s: 8 }, { v: b[i], s: 3, f: 'C' + r + '*(1+$B$4)*(1+F' + r + ')' }]); });
+    var s = function (l, v) { return { v: v, s: 6, f: 'SUM(' + l + (o + 1) + ':' + l + (o + 12) + ')' }; }; P.push([{ v: t().total, s: 7 }, s('B', a.ultimos12), s('C', sf), { v: sf * (1 - Math.min(1, R)), s: 6 }, { v: sf * (1 + R), s: 6 }, '', s('G', sb)], [], [{ v: x.nota[0], s: 9 }]);
+    return [{ nombre: t().h[0], anchos: [34, 24, 16, 16, 16, 18, 16], filas: P, fijas: o },
+      { nombre: t().h[1], anchos: [14, 16], fijas: 1, filas: [[c(t().mesc), c(x.vta)]].concat(a.y.map(function (v, i) { return [{ v: Excel.mes(a.ini + i), s: 5 }, { v: v, s: 3 }]; })) },
+      { nombre: t().h[2], anchos: [36, 16, 16, 16], fijas: 1, filas: [[x.met, x.err, x.ses, t().rango + ' ±'].map(c)].concat(a.prueba.orden.map(function (k) { var m = M(k); return [t()[k], { v: m.error, s: 4 }, { v: m.sesgo, s: 4 }, { v: m.rango, s: 4 }]; }), [[], [x.cortes, a.prueba.cortes]]) },
+      { nombre: t().h[3], anchos: [100], filas: [[{ v: origen(), s: 7 }]].concat(x.nota.map(function (z) { return [z]; }), [['https://jdc-portafolio.vercel.app/']]) }];
+  }
+  function csv() {
+    var x = t().x, a = E.a, N = a.y.length, f = F(), b = B(), R = M().rango, en = L() === 'en', s = en ? ',' : ';', v = function (z) { z = String(+z.toFixed(4)); return en ? z : z.replace('.', ','); }, p2 = function (z) { return (z < 10 ? '0' : '') + z; };
+    var q = function (z) { return /[",;]/.test(z) ? '"' + z.replace(/"/g, '""') + '"' : z; };
+    return '\ufeff' + [[t().mesc, x.ant, t().pron, x.bajo, x.alto, x.ajm, t().pres, x.orig].map(q)].concat(f.map(function (z, i) { var k = a.ini + N + i; return [Math.floor(k / 12) + '-' + p2(k % 12 + 1), v(a.y[N - 12 + i]), v(z), v(z * (1 - Math.min(1, R))), v(z * (1 + R)), v((1 + E.general) * (1 + E.mes[i]) - 1), v(b[i]), q(origen())]; })).map(function (r) { return r.join(s); }).join('\r\n') + '\r\n';
+  }
+  $('aExcel').addEventListener('click', function () { bajar(Excel.libro(hojas()), t().arch + '.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'); });
+  $('aCsv').addEventListener('click', function () { bajar(csv(), t().arch + '.csv', 'text/csv;charset=utf-8'); });
+
+  cargar(E.k, { ini: INI, y: EJ[0].y }); D.addEventListener('jdc:cambio', function () { pintar(); aviso(); });
+  if (APP) {
+    var V = App.vistas(function () { pintar(); });
+    $('kPron').addEventListener('click', function (e) { var b = e.target.closest('[data-med]'); if (b) { E.med = b.dataset.med; pintarPronostico(); } });
+    $('metodoS').addEventListener('change', function () { usarMetodo(this.value); });
+    $('serieS').addEventListener('change', function () { var k = this.value; elegir(k); if (k === 'propio' && !E.propio) { V.ir('datos'); $('pegar').focus(); } });
+    /* El buscador cambia de serie o de método */
+    App.buscar = function (q, z) { var ic = function (v) { return D.querySelector('#menu a[data-v=' + v + '] svg').outerHTML; }; return EJ.map(function (e) { return { n: e.n[L()], d: t().ap.serie, ic: ic('datos'), ir: function () { elegir(e.k); V.ir('pronostico'); } }; }).concat(Motor.METODOS.map(function (k) { return { n: t()[k], d: t().ap.metodo, ic: ic('metodos'), ir: function () { usarMetodo(k); V.ir('pronostico'); } }; })).filter(function (o) { return App.norma(o.n).indexOf(z) >= 0; }); };
+    $('verReglas').addEventListener('click', function () { App.abrir('mReglas', 'regTit'); }); $('verHist').addEventListener('click', function () { App.abrir('mHist', 'histT'); }); $('verPrueba').addEventListener('click', function () { App.abrir('mPrueba', 'prueT'); }); $('descargar').addEventListener('click', function () { $('aExcel').click(); }); return;
+  }
+  var an = innerWidth, tm; addEventListener('resize', function () { if (innerWidth === an) return; an = innerWidth; clearTimeout(tm); tm = setTimeout(pintar, 120); });
+})();
+</script>
+</body>
+</html>
