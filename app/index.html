@@ -59,7 +59,9 @@
   --r-xs:2px; --r-sm:8px; --r-md:14px; --r-lg:20px; --r-pill:999px;
   /* Medidas de la estructura */
   --nav-h:64px; --band-h:60px; --maxw:1180px; --gutter:24px;
+  color-scheme:light;
 }
+:root:has(body.theme-dark){color-scheme:dark} /* barras de desplazamiento y controles del navegador, del mismo tema */
 body.theme-dark{
   --ink:#0B1120; --panel:#131C2E; --panel-2:#1A2438;
   --line:#25324A; --line-strong:#374863;
@@ -83,7 +85,10 @@ html,body{margin:0;padding:0}
 :where(button,input,select,textarea){font-family:inherit;letter-spacing:inherit;color:inherit}
 :where(img){height:auto} /* las imágenes llevan width y height en el HTML: sin esto se deforman al encogerse */
 body{background:var(--ink);color:var(--text);font-family:var(--sans);font-size:var(--fs-body);line-height:1.6;
-  -webkit-font-smoothing:antialiased;min-height:100vh;position:relative;transition:background .25s ease,color .25s ease}
+  -webkit-font-smoothing:antialiased;min-height:100vh;position:relative}
+/* Al cambiar de tema todo pasa a la vez, sin saltos: jdc-nav.js pone la clase mientras dura */
+.cambia-tema,.cambia-tema *,.cambia-tema *::before,.cambia-tema *::after{transition:background-color .24s ease,border-color .24s ease,color .24s ease,fill .24s ease,stroke .24s ease!important}
+::selection{background:color-mix(in srgb,var(--grad-a) 30%,transparent)}
 :focus-visible{outline:2px solid var(--link);outline-offset:2px}
 
 /* --- Fondo: difuminados quietos --- */
@@ -109,7 +114,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;ba
 .nav-right{margin-left:auto;display:flex;align-items:center;gap:14px}
 .nav-links{display:flex;align-items:center;gap:20px}
 .nav-links a{font-size:var(--fs-ui);font-weight:500;color:var(--text-dim);text-decoration:none;white-space:nowrap}
-.nav-links a{position:relative}
+.nav-links a{position:relative;transition:color .15s ease}
 .nav-links a:hover{color:var(--link)}
 /* Sección activa: la marca el script de sección activa de cada página */
 .nav-links a.active{color:var(--text);font-weight:700}
@@ -117,11 +122,14 @@ body::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;ba
 .lang-toggle{display:flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:var(--r-pill);
   background:var(--panel);flex-shrink:0}
 .lang-toggle button{font-family:var(--sans);font-size:var(--fs-label);font-weight:700;padding:6px 11px;border:none;
-  border-radius:var(--r-pill);background:none;color:var(--text-faint);cursor:pointer}
+  border-radius:var(--r-pill);background:none;color:var(--text-faint);cursor:pointer;transition:background-color .15s ease,color .15s ease}
 .lang-toggle button.active{background:var(--panel-2);color:var(--text)}
 .theme-toggle{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--text);
-  font-size:var(--fs-body);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.theme-toggle:hover{border-color:var(--link)}
+  padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:border-color .15s ease,color .15s ease}
+.theme-toggle:hover{border-color:var(--link);color:var(--link)}
+/* El botón va vacío, con aria-label. Muestra a qué tema se pasa: luna en claro, sol en oscuro. Mismo trazo que los demás íconos */
+.theme-toggle::before{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.8 6.8 0 0 0 10.8 10.8Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.8 6.8 0 0 0 10.8 10.8Z'/%3E%3C/svg%3E") center/contain no-repeat}
+body.theme-dark .theme-toggle::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4.2'/%3E%3Cpath d='M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4.2'/%3E%3Cpath d='M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4'/%3E%3C/svg%3E")}
 .nav-burger{display:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel);
   cursor:pointer;align-items:center;justify-content:center;flex-shrink:0;padding:0}
 .nav-burger span,.nav-burger span::before,.nav-burger span::after{display:block;width:16px;height:1.6px;background:var(--text);
@@ -340,7 +348,7 @@ body.modal-open{overflow:hidden}
 /* --- Movimiento reducido --- */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .sec-title,.sec-head::after,.cap,.btn,.nav-home,.piece-nav a{transition:none}
+  .sec-title,.sec-head::after,.cap,.btn,.nav-home,.piece-nav a,.cambia-tema,.cambia-tema *,.cambia-tema *::before,.cambia-tema *::after{transition:none!important}
 }
 
 /* --- Impresión: la navegación no se imprime --- */
@@ -370,7 +378,7 @@ body.modal-open{overflow:hidden}
 /* JDC-EXCEPCION: texto de gráficos SVG (la geometría depende de estos tamaños) */
 .gr text{font:500 12px var(--sans);fill:var(--text-dim)}
 /* JDC-EXCEPCION FIN */
-/* ===== JDC-APP v2 · INICIO · diseño común de las aplicaciones; no editar en la página ===== */
+/* ===== JDC-APP v3 · INICIO · diseño común de las aplicaciones; no editar en la página ===== */
 /* Va después de JDC-BASE y de jdc-componentes. Solo actúa dentro de <body class="app">: las páginas del portafolio no cambian.
    Colores y letra: los del portafolio. Aquí solo se agregan el acento sólido, los colores de los gráficos (validados para daltonismo en claro y oscuro) y la escala de tamaños.
    Escala: 12 rótulos · 13 tablas y controles · 14 lectura · 16 títulos de tarjeta y respuesta · 22 título de la vista · 28 cifras. Espacios: 4 · 8 · 12 · 16 · 20 · 28. Guía: APLICACIONES.md */
@@ -380,7 +388,7 @@ body.app{
   --grad-a:#4560CF; --grad-b:#4560CF; --grad:var(--ac); --on-grad:var(--on-ac);
   --s2:#C27A0E; --s3:#8E3F8F; --s4:#12A08C; --s0:#97A3B8;
   --mint:#12865C; --red:#D6432E; --orange-fill:#D97A26;
-  --shadow:0 1px 2px rgba(27,34,51,.04); --shadow-hover:0 6px 20px rgba(27,34,51,.08); --shadow-accent:none; --shadow-pop:0 24px 70px rgba(27,34,51,.28); --scrim:rgba(27,34,51,.32);
+  --shadow:0 1px 2px rgba(27,34,51,.04),0 10px 24px -20px rgba(27,34,51,.22); --shadow-hover:0 6px 20px rgba(27,34,51,.08); --shadow-accent:none; --shadow-pop:0 24px 70px rgba(27,34,51,.28); --scrim:rgba(27,34,51,.32);
   --mono:var(--sans);
   --fs-label:12px; --fs-small:13px; --fs-ui:13px; --fs-body:14px; --fs-lead:16px; --fs-h3:16px; --fs-h2:16px; --fs-display:28px; --fs-h1:22px;
   --r-xs:3px; --r-sm:8px; --r-md:12px; --r-lg:16px; --lado:236px;
@@ -418,12 +426,12 @@ body.app .panel:hover{transform:none;box-shadow:var(--shadow)}
 .ap-fin{display:grid;gap:2px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
 .ap-fin :is(a,button){min-height:32px;font-size:var(--fs-ui)}
 .ap-barra{display:flex;flex-direction:column;gap:16px}
-@media (min-width:861px) and (max-height:820px){.ap-riel{gap:12px;padding-block:14px 10px}.ap-barra{gap:12px}.men a{min-height:33px}.ap-fin{padding-top:8px}.ap-fin :is(a,button){min-height:30px}}
 .ap-mas{display:none}
 body.plegado .ap-riel{padding-inline:14px}
 body.plegado :is(.ap-marca > span:last-child,.ap-busca :is(span,kbd),.men > span,.men a > span,.ap-fin :is(a,button) > span){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 body.plegado .ap-marca{padding:0 4px}
 body.plegado :is(.ap-busca,.men a,.ap-fin :is(a,button)){justify-content:center;padding:0}
+body.theme-dark .ap-tema .t-claro,body:not(.theme-dark) .ap-tema .t-oscuro{display:none}
 body.plegado #plegar .ic{transform:scaleX(-1)}
 body.plegado .cuenta{position:absolute;top:0;right:0}
 .ap-pag{display:flex;flex-direction:column;gap:16px;min-width:0;min-height:100vh;padding:20px 28px 14px 16px}
@@ -468,9 +476,9 @@ body.app .ap-fil input{padding:4px 6px;border-color:transparent;background:var(-
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 body.app .panel{display:flex;flex-direction:column;min-width:0;padding:18px 20px;border-radius:var(--r-lg);box-shadow:var(--shadow)}
 body.app .panel :where(p,li,dd){font-size:var(--fs-ui);line-height:1.5}
-.vista :is(h2,h3,h4){margin:0;font-size:var(--fs-h3);font-weight:700;line-height:1.4;color:var(--text)}
+.vista :is(h2,h3,h4){text-wrap:balance;margin:0;font-size:var(--fs-h3);font-weight:700;line-height:1.4;color:var(--text)}
 .vista :is(h3,h4){font-size:var(--fs-body)}
-.sub,body.app .panel .sub{margin:2px 0 0;font-size:var(--fs-ui);line-height:1.5;color:var(--text-faint)}
+.sub,body.app .panel .sub{text-wrap:pretty;margin:2px 0 0;font-size:var(--fs-ui);line-height:1.5;color:var(--text-faint)}
 body.app .vnote{margin:8px 0 0;font-size:var(--fs-label);line-height:1.5;color:var(--text-faint)}
 /* Encabezado: el título cede espacio y salta de línea antes que el control. El control no empuja: todos los títulos de una fila quedan a la misma altura */
 .cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 16px}
@@ -500,10 +508,14 @@ body.app .kpi b{margin:2px 0 4px;font-size:var(--fs-display);font-weight:700;lin
 .sube,body.app .kpi .dl.sube,table.vg td .sube{color:var(--mint-text)}
 .cae,body.app .kpi .dl.cae,table.vg td .cae{color:var(--red-text)}
 body.app button.kpi{position:relative;cursor:pointer}
-body.app button.kpi:hover{background:color-mix(in srgb,var(--panel-2) 60%,var(--panel))}
-body.app button.kpi[aria-pressed=true]{background:var(--ac-suave)}
-button.kpi[aria-pressed=true]::after{content:'';position:absolute;inset:auto 20px 0;height:3px;border-radius:var(--r-xs) var(--r-xs) 0 0;background:var(--ac)}
-button.kpi:focus-visible{z-index:1;outline-offset:-3px}
+/* Lo elegido se marca igual en todas partes (menú, listas y cifras): un fondo suave con esquinas redondas */
+button.kpi::before{content:'';position:absolute;inset:6px;border-radius:var(--r-md)}
+button.kpi > *{position:relative}
+button.kpi:hover::before{background:color-mix(in srgb,var(--panel-2) 70%,var(--panel))}
+button.kpi[aria-pressed=true]::before{background:var(--ac-suave)}
+button.kpi[aria-pressed=true] > span:first-child{color:var(--text)}
+button.kpi:focus-visible{z-index:1;outline:none}
+button.kpi:focus-visible::before{outline:2px solid var(--grad-a)}
 body.app button.kpi[aria-pressed=true] .dl small{color:var(--text-dim)}
 body.app .kpi b small{font-size:var(--fs-ui);font-weight:600;color:var(--text-faint)}
 /* Tarjeta principal: las cifras son la pestaña del gráfico que tienen debajo */
@@ -552,7 +564,8 @@ body.app .estado{align-self:center;padding:2px 9px;font:600 var(--fs-label)/1.5 
 /* Campos y botones: 36 px de alto */
 body.app :is(select,textarea,input):where(:not([type=radio],[type=checkbox],[type=file])){max-width:100%;padding:7px 10px;border:1px solid var(--line);border-radius:var(--r-sm);background-color:var(--panel);font:500 var(--fs-ui)/1.5 var(--sans);color:var(--text)}
 body.app :is(select,textarea,input):where(:hover:not(:disabled)){border-color:var(--line-strong)}
-body.app select{padding-right:28px;appearance:none;text-overflow:ellipsis;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--text-faint) 50%),linear-gradient(-45deg,transparent 50%,var(--text-faint) 50%);background-position:right 15px top 50%,right 11px top 50%;background-size:4px 4px;background-repeat:no-repeat}
+body.app select{padding-right:28px;appearance:none;text-overflow:ellipsis;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%235B6B86' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.7 6 7.7 9 4.7'/%3E%3C/svg%3E");background-position:right 9px center;background-size:12px 12px;background-repeat:no-repeat}
+body.app.theme-dark select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%239AA7BF' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.7 6 7.7 9 4.7'/%3E%3C/svg%3E")}
 body.app select option{background:var(--panel);color:var(--text)}
 body.app textarea{width:100%;resize:vertical}
 body.app :is(select,.btn,input):disabled{opacity:.5;cursor:not-allowed}
@@ -573,6 +586,8 @@ body.app .btn.primary{border-color:transparent;background:var(--ac);color:var(--
 body.app .btn.primary:hover{color:var(--on-ac)}
 body.app .case-more{padding:4px 10px;border:1px solid transparent;cursor:pointer;border-radius:var(--r-sm);background:none;font:600 var(--fs-ui)/1.5 var(--sans);color:var(--link)}
 body.app .case-more:hover{background:var(--ac-suave)}
+.ira{padding:2px 6px;border:0;border-radius:var(--r-sm);background:none;font:600 var(--fs-ui)/1.4 var(--sans);color:var(--link);cursor:pointer}
+.ira:hover{background:var(--ac-suave)}
 .enl{font-weight:600;white-space:nowrap;color:var(--link)}
 .seg{display:inline-flex;gap:2px;padding:3px;border-radius:var(--r-sm);background:var(--panel-2)}
 .seg label{position:relative;padding:4px 12px;border-radius:var(--r-xs);font-size:var(--fs-ui);font-weight:600;line-height:1.5;color:var(--text-dim);cursor:pointer}
@@ -584,6 +599,7 @@ body.app .gr-w{flex:1 1 var(--alto,220px);min-height:var(--alto,220px);margin-to
 body.app .gr-w .gr{position:absolute;inset:0;height:100%;touch-action:pan-y}
 body.app .gr text{font:500 var(--fs-label) var(--sans);fill:var(--text-faint)}
 body.app .gr text:is(.va,.fi,.et){font-weight:700;fill:var(--text)}
+body.app .gr line{shape-rendering:crispEdges}
 body.app .gr .toca{cursor:pointer}
 body.app .ley{gap:4px 16px;margin-top:8px;font:500 var(--fs-label)/1.5 var(--sans)}
 .ley i.ba{width:9px;height:9px}
@@ -645,14 +661,106 @@ body.app .pal .modal-close{top:10px;right:12px;border:0;background:none}
 #palL .ic{color:var(--text-faint)}
 #palN{margin:0;padding:18px 20px;font-size:var(--fs-ui);color:var(--text-dim)}
 @media (prefers-reduced-motion:no-preference){
-  @keyframes ap-entra{from{opacity:0;transform:translateY(6px)}}
+  @keyframes ap-entra{from{opacity:0;transform:translateY(4px)}}
   @keyframes ap-lado{from{opacity:0;transform:translateX(24px)}}
-  .vista.nueva > *{animation:ap-entra .32s cubic-bezier(.2,.7,.2,1) backwards}
-  .vista.nueva > :nth-child(2){animation-delay:.04s}
-  .vista.nueva > :nth-child(n+3){animation-delay:.08s}
+  .vista.nueva > *,.uno > .panel.a{animation:ap-entra .24s cubic-bezier(.2,.7,.2,1) backwards}
   body.app .modal-back.open .modal{animation:ap-lado .24s cubic-bezier(.2,.7,.2,1)}
   body.app .pal.open .modal{animation-name:ap-entra}
-  .men a,.ir,.met,.ap-util button,body.app .kpi,.barra i,.medidor i{transition:background-color .15s,color .15s,width .35s}
+  .men a,.ir,.met,.ira,.tabs-b button,.ap-util > :is(button,a),body.app .btn,button.kpi::before,.barra i,.medidor i,.met-b i{transition:background-color .16s,border-color .16s,color .16s,width .35s cubic-bezier(.2,.7,.2,1)}
+}
+/* Espacio de trabajo: en computador la página no se desplaza. El menú, el título y los filtros quedan quietos y la vista ocupa el resto de la pantalla.
+   Los gráficos toman el alto que haya. Si una tabla o una lista es más larga, se mueve solo ella, con sus títulos fijos. Mínimo previsto: portátil de 14 pulgadas (1280 × 600 dentro del navegador) */
+.tabs-b{display:none}
+.corre,.tw{position:relative}
+@media (min-width:861px){
+  body.app{height:100vh;height:100dvh;min-height:0;grid-template-rows:minmax(0,1fr);overflow:hidden}
+  .ap-riel{position:relative;height:auto;min-height:0;border-right:1px solid var(--line);background:color-mix(in srgb,var(--panel) 60%,var(--ink))}
+  .ap-pag{height:100%;min-height:0;padding:18px 24px 12px;overflow:hidden}
+  .ap-pag > *{flex:none}
+  .ap-pag > .vista{flex:1 1 0;min-height:0;margin:-3px;padding:3px;overflow:auto}
+  .ap-pie{margin-top:0;padding-top:0}
+  .corre,.tw,.ap-riel,.modal,.vista{scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent}
+}
+@media (min-width:1181px){
+  .ap-pag > .vista{overflow:hidden}
+  .vista > *,.cont > *{flex:none}
+  .vista > :is(.grid,.cont,.panel.crece),.cont > .grid{flex:1 1 0;min-height:0}
+  .vista .grid{grid-template-rows:minmax(0,1fr)}
+  :is(.grid,.col,.dos,.tabs) > *{min-height:0}
+  :is(.col,.col > .tabs:not(.uno)) > .panel{flex:0 1 auto}
+  :is(.col,.col > .tabs:not(.uno)) > .crece{flex:1 1 0}
+  .col > .tabs:not(.uno) > .justa{flex:none}
+  body.app .vista .panel{overflow:hidden}
+  body.app .vista .panel > *{flex:none}
+  body.app .vista .panel > :is(.tw,.corre),.cue > .corre{flex:0 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
+  body.app .vista .panel > .cue{flex:1 1 0;min-height:0}
+  .cue > *{flex:none}
+  .cue > .crece{flex:1 1 0;min-height:0}
+  body.app .vista .panel > .crece{flex:1 1 0;gap:0;min-height:0}
+  .vista > .panel{flex:0 1 auto;min-height:0}
+  .vista > .corre{flex:0 1 auto;min-height:0;overflow:auto}
+  body.app .vista .panel.rueda{overflow:auto}
+  body.app .vista :is(.panel,.cue,.col) > .gr-w{flex:1 1 0;min-height:var(--min,104px)}
+  .tw.alta{max-height:none}
+  .modal .tw.alta{max-height:none;overflow:visible}
+  .vista .tw thead th{position:sticky;top:0;z-index:2;background:var(--panel)}
+  .vista .tw tfoot :is(th,td){position:sticky;bottom:0;z-index:1;background:var(--panel)}
+  /* Borde que se apaga donde la lista sigue: avisa que hay más */
+  .vista :is(.tw,.corre).sigue-ab{mask-image:linear-gradient(to top,transparent,#000 28px)}
+}
+/* Pestañas: en pantallas bajas las tarjetas de un grupo comparten el espacio y se ven de a una; en las altas se ven todas. Lo decide jdc-app.js con la clase «uno». «muy»: solo se ven todas desde 1040 px de alto. «fija»: siempre con pestañas en computador */
+.tabs{display:contents}
+.tabs.uno{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel);box-shadow:var(--shadow);overflow:hidden}
+.col > .tabs.uno{flex:1 1 0}
+.uno > .tabs-b{display:flex;flex:none;gap:20px;padding:0 20px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs-b button{position:relative;flex:none;padding:13px 5px 11px;margin:0 -5px;border:0;border-radius:var(--r-sm);background:none;font:600 var(--fs-ui)/1.4 var(--sans);color:var(--text-faint);cursor:pointer}
+.tabs-b button:hover{color:var(--text)}
+.tabs-b button[aria-selected=true]{color:var(--text)}
+.tabs-b button[aria-selected=true]::after{content:'';position:absolute;inset:auto 5px 0;height:2px;background:var(--text)}
+.tabs-b button:focus-visible{outline-offset:-3px}
+body.app .vista .uno > .panel{flex:1 1 0;padding-top:14px;border:0;border-radius:0;background:none;box-shadow:none}
+.uno > .panel:not(.a){display:none!important}
+/* El nombre de la pestaña ya es el título: se conserva para lectores de pantalla */
+.uno > .panel > h2:first-child,.uno > .panel > .cab > h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.uno > .panel > .cab:has(> h2){flex-wrap:nowrap;justify-content:flex-end}
+.uno > .panel > .cab:has(> h2):has(+ .sub){height:0;gap:0;z-index:1}
+.uno > .panel > .cab:has(> h2):has(+ .sub) > .fila{align-self:flex-start;margin-top:-6px}
+.uno > .panel > .cab:has(> h2) + .sub{max-width:calc(100% - 110px)}
+@media (min-width:1181px) and (min-height:860px){.fin{order:1}}
+/* Portátiles: menos aire entre líneas, la misma letra */
+@media (min-width:861px) and (max-height:859px){
+  .ap-riel{gap:11px;padding-block:14px 9px}
+  .ap-barra{gap:9px}
+  .men a{min-height:32px}
+  .ap-fin{padding-top:8px}
+  .ap-fin :is(a,button){min-height:29px}
+  .ap-pag{gap:12px;padding-top:14px}
+  .vista,.cont,.col{gap:12px}
+  body.app .grid,.dos{gap:12px}
+  body.app .kpi{padding-block:11px 12px}
+  body.app .kpi b{margin:0 0 2px;font-size:var(--fs-h1)}
+  body.app .panel:not(.heroe){padding:14px 18px}
+  .cue{padding:13px 18px 14px}
+  body.app table.vg tbody :is(th,td){padding-block:7px}
+  .lee{line-height:1.45}
+}
+@media (min-width:861px) and (max-height:719px){
+  .ap-riel{gap:8px;padding-block:10px 6px}
+  .ap-barra{gap:5px}
+  .ap-logo{width:32px;height:32px}
+  .ap-busca{height:32px}
+  .men{gap:1px}
+  .men a{min-height:29px}
+  .men > span{padding-bottom:0}
+  .ap-fin{gap:0;padding-top:6px}
+  .ap-fin :is(a,button){min-height:26px}
+  .ap-pag{gap:10px;padding-block:11px 9px}
+  .vista,.cont{gap:10px}
+  .ap-fil .g{min-height:36px}
+  .ap-fil > .btn{height:36px}
+  body.app .kpi{padding-block:8px 9px}
+  body.app table.vg tbody :is(th,td){padding-block:6px}
+  .ap-pie{display:none}
 }
 @media (max-width:1500px){
   body.app .kpi{padding-inline:16px}
@@ -662,7 +770,7 @@ body.app .pal .modal-close{top:10px;right:12px;border:0;background:none}
 @media (max-width:1180px){
   .ap-pag{padding-inline:12px 20px}
   .ap-util button > span{display:none}
-  body.app .kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+  body.app .kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
   body.app .kpi b{font-size:var(--fs-h1)}
   body.app .grid > :is([class^=c-],[class*=" c-"]){grid-column:1/-1}
 }
@@ -680,8 +788,9 @@ body.app .pal .modal-close{top:10px;right:12px;border:0;background:none}
   .cuenta{position:absolute;top:0;right:10px;margin:0}
   .aviso{bottom:84px;width:max-content}
   .ap-pag{gap:14px;min-height:0;padding:12px 16px 14px}
-  .ap-cab{gap:12px}
-  .ap-util{width:100%}
+  .ap-cab{display:contents}
+  .ap-cab > :first-child{position:sticky;top:0;z-index:10;margin:0 -16px;padding:8px 16px;background:color-mix(in srgb,var(--ink) 94%,transparent);backdrop-filter:blur(10px)}
+  .ap-util{order:-1;width:100%}
   .ap-util .solo-ancho{display:none}
   .ap-util .lang-toggle{margin-left:auto}
   .ap-fil{display:grid;grid-template-columns:1fr 1fr;align-self:stretch}
@@ -732,7 +841,7 @@ body.app .kpi{grid-column:auto!important}
 .mas-l a{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:var(--r-md);font-size:var(--fs-ui);font-weight:600;line-height:1.3;text-decoration:none;color:var(--text)}
 .mas-l a[aria-current]{border-color:var(--ac);background:var(--ac-suave)}
 @media print{body.app{display:block}.ap-riel,.ap-util,.ap-fil{display:none!important}}
-/* ===== JDC-APP v2 · FIN ===== */
+/* ===== JDC-APP v3 · FIN ===== */
 /* ===== Estilos propios de la aplicación ===== */
 /* Solo lo propio del simulador. El marco, las cifras, las tarjetas, los filtros y las tablas salen de jdc-app.css */
 #serieS{width:170px}
@@ -747,7 +856,6 @@ body.app .vnote.bien{color:var(--mint-text)}
 .ley i.franja{background:var(--grad-a);opacity:.35}
 #ejemplos{margin-bottom:12px}
 label.btn:has(+ #archivo:focus-visible){outline:2px solid var(--grad-a);outline-offset:2px}
-.col.crece{gap:0;flex:1 1 auto}
 /* Un campo por ajuste: nombre y cifra en una línea, control deslizante debajo */
 .campo{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 12px;margin-top:20px}
 .campo label{font-size:var(--fs-ui);font-weight:600;color:var(--text)}
@@ -759,6 +867,9 @@ label.btn:has(+ #archivo:focus-visible){outline:2px solid var(--grad-a);outline-
 body.app table.pres input{width:74px;padding:4px 8px;text-align:right}
 body.app table.pres tfoot :is(th,td){padding-block:10px;border-bottom:0;border-top:1px solid var(--line-strong);font:700 var(--fs-ui)/1.4 var(--sans);color:var(--text)}
 body.app table.pres b{color:var(--text)}
+/* Con tus propios datos en un portátil: el cuadro se acorta y los botones quedan siempre a la vista */
+@media (min-width:1181px) and (max-height:859px){#pegar{height:96px}
+#propios .fila{position:sticky;bottom:-14px;margin-bottom:-14px;padding-block:10px 14px;background:var(--panel)}}
 @media (max-width:860px){#serieS,#metodoS{width:100%}
 .campo .con-u input{width:92px}
 /* En celular la tabla deja lo que se edita; el rango y el año anterior están en Pronóstico */
@@ -780,18 +891,19 @@ d.body.classList.toggle('theme-dark',t!=='light')})(document);
 <a class="skip-link" href="#contenido" data-es="Saltar al contenido" data-en="Skip to content">Saltar al contenido</a>
 <nav class="ap-riel" id="menu" aria-label="Vistas" data-es-aria="Vistas" data-en-aria="Views"><div class="ap-marca"><span class="ap-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.500 18 9 12.500l3.200 3"/><path d="M14 13.300l.6-.8M16 10.800l.6-.8"/><circle cx="18.300" cy="5.700" r="2.300" fill="currentColor" stroke="none"/></g></svg></span><span><b data-es="Simulador" data-en="Simulator">Simulador</b><small data-es="Pronóstico y presupuesto" data-en="Forecast and budget">Pronóstico y presupuesto</small></span></div><button class="ap-busca" id="verPal" type="button" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><span data-es="Buscar" data-en="Search">Buscar</span><kbd aria-hidden="true">Ctrl K</kbd></button><div class="ap-barra"><div class="men"><a href="#vista-pronostico" data-v="pronostico" data-n-es="Pronóstico" data-n-en="Forecast" data-q-es="¿Cuánto se vendería en los próximos 12 meses?" data-q-en="How much would sell over the next 12 months?" class="fijo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-6 3.500 3.500M15 11.500l1-1.200M18 8l1-1.200M4 20.500h16"/></svg><span data-es="Pronóstico" data-en="Forecast">Pronóstico</span></a><a href="#vista-presupuesto" data-v="presupuesto" data-n-es="Presupuesto" data-n-en="Budget" data-q-es="¿Qué meta es posible y cuánto le pide a la empresa?" data-q-en="What target is possible, and how much does it ask of the company?" class="fijo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 12h.01"/></svg><span data-es="Presupuesto" data-en="Budget">Presupuesto</span></a><a href="#vista-metodos" data-v="metodos" data-n-es="Métodos" data-n-en="Methods" data-q-es="¿Qué método se equivoca menos con esta serie?" data-q-en="Which method is off by less on this series?" class="fijo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11h3.500v9M10.200 14V7h3.600v7M16.500 20V4H20v16M3 20h18"/></svg><span data-es="Métodos" data-en="Methods">Métodos</span></a></div><div class="men"><span data-es="Origen" data-en="Source">Origen</span><a href="#vista-datos" data-v="datos" data-n-es="Datos" data-n-en="Data" data-q-es="¿Con qué ventas se calcula?" data-q-en="What sales data is used?" class="fijo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7.500" ry="2.800"/><path d="M4.500 6v12c0 1.500 3.300 2.800 7.500 2.800s7.500-1.300 7.500-2.800V6M4.500 12c0 1.500 3.300 2.800 7.500 2.800s7.500-1.300 7.500-2.800"/></svg><span data-es="Datos" data-en="Data">Datos</span></a></div></div><div class="ap-fin"><a data-int href="../index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l-6 6 6 6M4 12h16"/></svg><span data-es="Volver a la página" data-en="Back to the page">Volver a la página</span></a><a class="ap-jdc" data-int href="https://jdc-portafolio.vercel.app"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="13" r="7.500"/><circle cx="11" cy="13" r="2.600" fill="currentColor"/><circle cx="19" cy="5.500" r="1.400" fill="currentColor"/></svg><span data-es="Inicio del portafolio" data-en="Portfolio home">Inicio del portafolio</span></a><button type="button" id="plegar" aria-expanded="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4.500" width="16" height="15" rx="2.500"/><path d="M9.500 4.500v15M16 9.500 13.500 12l2.500 2.500"/></svg><span data-es="Plegar el menú" data-en="Collapse menu">Plegar el menú</span></button></div></nav>
 <main class="ap-pag" id="contenido">
-<header class="ap-cab"><div><div class="ap-tit"><h1 id="vTit" tabindex="-1"></h1><span class="origen estado sint">Datos sintéticos</span></div><p id="vPreg"></p></div><div class="ap-util" role="group" aria-label="Herramientas" data-es-aria="Herramientas" data-en-aria="Tools"><button type="button" id="verReglas" aria-label="Cómo funciona" data-es-aria="Cómo funciona" data-en-aria="How it works"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.500 7h7M8.500 12h.01M12 12h.01M15.500 12h.01M8.500 16h.01M12 16h.01M15.500 16h.01"/></svg><span data-es="Cómo funciona" data-en="How it works">Cómo funciona</span></button><button type="button" id="descargar" aria-label="Descargar el presupuesto en Excel" data-es-aria="Descargar el presupuesto en Excel" data-en-aria="Download the budget in Excel"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 11 12 15.500 16.500 11M4.500 20h15"/></svg></button><div class="lang-toggle" id="langToggle" role="group" aria-label="Idioma" data-es-aria="Idioma" data-en-aria="Language"><button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button></div><button type="button" id="tema" class="ap-tema" aria-label="Cambiar entre claro y oscuro" data-es-aria="Cambiar entre claro y oscuro" data-en-aria="Switch between light and dark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></div></header>
+<header class="ap-cab"><div><div class="ap-tit"><h1 id="vTit" tabindex="-1"></h1><span class="origen estado sint">Datos sintéticos</span></div><p id="vPreg"></p></div><div class="ap-util" role="group" aria-label="Herramientas" data-es-aria="Herramientas" data-en-aria="Tools"><button type="button" id="verReglas" aria-label="Cómo funciona" data-es-aria="Cómo funciona" data-en-aria="How it works"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.500 7h7M8.500 12h.01M12 12h.01M15.500 12h.01M8.500 16h.01M12 16h.01M15.500 16h.01"/></svg><span data-es="Cómo funciona" data-en="How it works">Cómo funciona</span></button><button type="button" id="descargar" aria-label="Descargar el presupuesto en Excel" data-es-aria="Descargar el presupuesto en Excel" data-en-aria="Download the budget in Excel"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 11 12 15.500 16.500 11M4.500 20h15"/></svg></button><div class="lang-toggle" id="langToggle" role="group" aria-label="Idioma" data-es-aria="Idioma" data-en-aria="Language"><button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button></div><button type="button" id="tema" class="ap-tema" aria-label="Cambiar entre claro y oscuro" data-es-aria="Cambiar entre claro y oscuro" data-en-aria="Switch between light and dark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g class="t-oscuro"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></g><g class="t-claro"><path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.8 6.8 0 0 0 10.8 10.8Z"/></g></svg></button></div></header>
 <div class="vista" id="v-pronostico" hidden><div class="ap-fil una"><div class="g"><label for="serieS" data-es="Serie" data-en="Series">Serie</label><select id="serieS"></select></div><div class="g"><label for="metodoS" data-es="Método" data-en="Method">Método</label><select id="metodoS"></select></div></div><div class="lee" id="pronTexto" aria-live="polite"></div><div class="grid"><article class="panel heroe c-8"><div class="kpis" id="kPron" role="group" aria-label="Cifra que muestra el gráfico" data-es-aria="Cifra que muestra el gráfico" data-en-aria="Figure shown in the chart"></div><div class="cue"><h2 id="pronTit"></h2><p class="sub" id="pronSub"></p><div class="col crece"><div class="gr-w" id="gPron" style="--alto:300px"><svg class="gr" role="img" aria-label=""></svg><div class="gr-tip"></div></div><div class="ley"></div></div></div></article>
 <article class="panel c-4"><h2 data-es="Mes a mes" data-en="Month by month">Mes a mes</h2><p class="sub" data-es="Pronóstico y rango de cada mes" data-en="Forecast and range for each month">Pronóstico y rango de cada mes</p><div class="tw" tabindex="0" role="group" aria-label="Pronóstico mes a mes" data-es-aria="Pronóstico mes a mes" data-en-aria="Month-by-month forecast"><table class="vg densa" id="tPron"></table></div><a class="btn sigue" href="#vista-presupuesto" data-v="presupuesto"><span data-es="Llevarlo a presupuesto" data-en="Turn it into a budget">Llevarlo a presupuesto</span></a></article>
 </div></div>
-<div class="vista" id="v-presupuesto" hidden><div class="lee" id="presNota"><div id="presTexto" aria-live="polite"></div></div><div class="grid"><article class="panel heroe c-8"><div class="kpis" id="kPres" style="--kpi-cols:3" aria-live="polite"></div><div class="cue"><h2 data-es="Presupuesto frente al pronóstico" data-en="Budget against the forecast">Presupuesto frente al pronóstico</h2><p class="sub" data-es="Venta mensual. La franja es el rango del pronóstico." data-en="Monthly sales. The band is the forecast range.">Venta mensual. La franja es el rango del pronóstico.</p><div class="col crece"><div class="gr-w" id="gPres" style="--alto:260px"><svg class="gr" role="img" aria-label=""></svg><div class="gr-tip"></div></div><div class="ley"></div></div></div></article>
+<div class="vista" id="v-presupuesto" hidden><div class="lee" id="presNota"><div id="presTexto" aria-live="polite"></div></div><div class="kpis" id="kPres" style="--kpi-cols:3" aria-live="polite"></div><div class="grid"><div class="tabs fija c-8"><article data-t-es="Gráfico" data-t-en="Chart" class="panel c-8"><h2 data-es="Presupuesto frente al pronóstico" data-en="Budget against the forecast">Presupuesto frente al pronóstico</h2><p class="sub" data-es="Venta mensual. La franja es el rango del pronóstico." data-en="Monthly sales. The band is the forecast range.">Venta mensual. La franja es el rango del pronóstico.</p><div class="col crece"><div class="gr-w" id="gPres" style="--alto:260px"><svg class="gr" role="img" aria-label=""></svg><div class="gr-tip"></div></div><div class="ley"></div></div></article>
+<article data-t-es="Ajustar mes a mes" data-t-en="Adjust by month" class="panel c-12"><div class="cab"><h2 data-es="Presupuesto mes a mes" data-en="Month-by-month budget">Presupuesto mes a mes</h2><div class="fila"><button class="btn" type="button" id="aCsv" data-es="Descargar CSV" data-en="Download CSV">Descargar CSV</button><button class="btn primary" type="button" id="aExcel" data-es="Descargar Excel" data-en="Download Excel">Descargar Excel</button></div></div><div class="tw" tabindex="0" role="group" aria-label="Tabla del presupuesto" data-es-aria="Tabla del presupuesto" data-en-aria="Budget table"><table class="vg densa pres" id="tPres"></table></div></article>
+</div>
 <article class="panel c-4"><h2 data-es="Mueve la meta" data-en="Move the target">Mueve la meta</h2><p class="sub" data-es="Los dos campos están conectados: al cambiar uno se calcula el otro." data-en="The two fields are linked: changing one recalculates the other.">Los dos campos están conectados: al cambiar uno se calcula el otro.</p><div class="campo"><label for="general" data-es="Ajuste sobre el pronóstico" data-en="Adjustment to the forecast">Ajuste sobre el pronóstico</label><span class="con-u"><input type="number" id="general" step="0.5" min="-100" max="500" inputmode="decimal"><span>%</span></span><input type="range" id="generalR" min="-30" max="50" step="0.5" aria-label="Ajuste, control deslizante" data-es-aria="Ajuste, control deslizante" data-en-aria="Adjustment, slider"><span class="tope" aria-hidden="true"><span>−30</span><span>0</span><span>+50</span></span></div><div class="campo"><label for="crece" data-es="Crecimiento frente a los últimos 12 meses" data-en="Growth over the last 12 months">Crecimiento frente a los últimos 12 meses</label><span class="con-u"><input type="number" id="crece" step="0.5" min="-100" max="1000" inputmode="decimal"><span>%</span></span></div><div class="fila sigue"><button class="btn" type="button" id="limpiar" data-es="Quitar ajustes" data-en="Clear adjustments">Quitar ajustes</button></div><div class="lee"><p data-es="En la tabla puedes ajustar un solo mes, por ejemplo por una promoción." data-en="In the table you can adjust a single month, for example for a promotion.">En la tabla puedes ajustar un solo mes, por ejemplo por una promoción.</p></div></article>
-<article class="panel c-12"><div class="cab"><h2 data-es="Presupuesto mes a mes" data-en="Month-by-month budget">Presupuesto mes a mes</h2><div class="fila"><button class="btn" type="button" id="aCsv" data-es="Descargar CSV" data-en="Download CSV">Descargar CSV</button><button class="btn primary" type="button" id="aExcel" data-es="Descargar Excel" data-en="Download Excel">Descargar Excel</button></div></div><div class="tw" tabindex="0" role="group" aria-label="Tabla del presupuesto" data-es-aria="Tabla del presupuesto" data-en-aria="Budget table"><table class="vg densa pres" id="tPres"></table></div></article>
 </div></div>
 <div class="vista" id="v-metodos" hidden><div class="lee"><div id="pruebaTexto" aria-live="polite"></div><p id="sesgoTexto"></p></div><div class="grid"><article class="panel c-4"><h2 data-es="Error medio de cada método" data-en="Average error of each method">Error medio de cada método</h2><p class="sub" data-es="Menos es mejor. Elige uno para usarlo en toda la aplicación." data-en="Lower is better. Choose one to use it across the app.">Menos es mejor. Elige uno para usarlo en toda la aplicación.</p><div id="metodos" role="radiogroup" aria-label="Método de pronóstico" data-es-aria="Método de pronóstico" data-en-aria="Forecasting method"></div><div class="lee" id="metDesc" aria-live="polite"><p data-met="anterior" hidden data-es="Cada mes vende lo mismo que hace un año. Es la vara que los demás deben superar." data-en="Each month sells the same as a year ago. It is the bar the others have to clear.">Cada mes vende lo mismo que hace un año. Es la vara que los demás deben superar.</p><p data-met="ritmo" hidden data-es="El año anterior, multiplicado por lo que crecieron los últimos 12 meses." data-en="Last year multiplied by the growth of the last 12 months.">El año anterior, multiplicado por lo que crecieron los últimos 12 meses.</p><p data-met="hw" hidden data-es="Separa nivel, tendencia y temporada, y da más peso a lo reciente. La tendencia se frena con el tiempo." data-en="Separates level, trend and season, and gives recent months more weight. The trend slows down over time.">Separa nivel, tendencia y temporada, y da más peso a lo reciente. La tendencia se frena con el tiempo.</p><p data-met="comb" hidden data-es="Combina el ritmo y Holt-Winters. Suele compensar los errores de cada uno." data-en="Combines pace and Holt-Winters. It often offsets the errors of each one.">Combina el ritmo y Holt-Winters. Suele compensar los errores de cada uno.</p></div></article>
 <article class="panel c-8"><div class="cab"><h2 data-es="Últimos 12 meses, pronosticados sin verlos" data-en="The last 12 months, forecast without seeing them">Últimos 12 meses, pronosticados sin verlos</h2><div class="fila"><button class="case-more" type="button" id="verPrueba" data-es="Ver los datos" data-en="View the data">Ver los datos</button></div></div><p class="sub" data-es="Venta mensual" data-en="Monthly sales">Venta mensual</p><div class="col crece"><div class="gr-w" id="gPrueba" style="--alto:320px"><svg class="gr" role="img" aria-label=""></svg><div class="gr-tip"></div></div><div class="ley"></div></div></article>
 </div></div>
-<div class="vista" id="v-datos" hidden><div class="lee" id="datosNota"></div><div class="grid"><article class="panel c-4"><h2 data-es="Origen" data-en="Source">Origen</h2><div id="ejemplos" role="radiogroup" aria-label="Serie de ventas" data-es-aria="Serie de ventas" data-en-aria="Sales series"><label class="opc"><input type="radio" name="serie" value="papeleria" checked><span><b data-es="Papelería" data-en="Stationery store">Papelería</b><span data-es="Temporada escolar en enero y crecimiento parejo" data-en="Back-to-school season in January and steady growth">Temporada escolar en enero y crecimiento parejo</span></span></label><label class="opc"><input type="radio" name="serie" value="ropa"><span><b data-es="Tienda de ropa" data-en="Clothing store">Tienda de ropa</b><span data-es="Pico en diciembre y crecimiento que se frena" data-en="December peak and slowing growth">Pico en diciembre y crecimiento que se frena</span></span></label><label class="opc"><input type="radio" name="serie" value="caida"><span><b data-es="Producto en caída" data-en="Declining product">Producto en caída</b><span data-es="Pierde ventas cada año y tuvo un golpe en 2025" data-en="Loses sales every year and took a hit in 2025">Pierde ventas cada año y tuvo un golpe en 2025</span></span></label><label class="opc"><input type="radio" name="serie" value="propio"><span><b data-es="Mis datos" data-en="My data">Mis datos</b><span data-es="Pega dos columnas o abre un CSV" data-en="Paste two columns or open a CSV">Pega dos columnas o abre un CSV</span></span></label></div><div id="propios" hidden><label for="pegar" data-es="Mes y venta, una fila por mes (mínimo 36 meses)" data-en="Month and sales, one row per month (at least 36 months)">Mes y venta, una fila por mes (mínimo 36 meses)</label><textarea id="pegar" rows="6" spellcheck="false" autocomplete="off" aria-describedby="estadoDatos" placeholder="2023-01&#9;1250&#10;2023-02&#9;1180&#10;2023-03&#9;1320"></textarea><div class="fila"><button class="btn primary" type="button" id="usar" data-es="Usar estos datos" data-en="Use this data">Usar estos datos</button><label class="btn" for="archivo"><span data-es="Abrir CSV" data-en="Open CSV">Abrir CSV</span></label><input class="sr-only" type="file" id="archivo" accept=".csv,.txt,.tsv" aria-label="Abrir un archivo CSV" data-es-aria="Abrir un archivo CSV" data-en-aria="Open a CSV file"></div><p class="vnote" id="estadoDatos" role="status"></p></div><div class="lee"><p data-es="El cálculo corre en tu navegador: los datos no se envían ni se guardan, y se borran al recargar la página." data-en="The calculation runs in your browser: the data is not sent or stored, and it is erased when you reload the page.">El cálculo corre en tu navegador: los datos no se envían ni se guardan, y se borran al recargar la página.</p></div></article>
+<div class="vista" id="v-datos" hidden><div class="lee" id="datosNota"></div><div class="grid"><article class="panel rueda c-4"><h2 data-es="Origen" data-en="Source">Origen</h2><div id="ejemplos" role="radiogroup" aria-label="Serie de ventas" data-es-aria="Serie de ventas" data-en-aria="Sales series"><label class="opc"><input type="radio" name="serie" value="papeleria" checked><span><b data-es="Papelería" data-en="Stationery store">Papelería</b><span data-es="Temporada escolar en enero y crecimiento parejo" data-en="Back-to-school season in January and steady growth">Temporada escolar en enero y crecimiento parejo</span></span></label><label class="opc"><input type="radio" name="serie" value="ropa"><span><b data-es="Tienda de ropa" data-en="Clothing store">Tienda de ropa</b><span data-es="Pico en diciembre y crecimiento que se frena" data-en="December peak and slowing growth">Pico en diciembre y crecimiento que se frena</span></span></label><label class="opc"><input type="radio" name="serie" value="caida"><span><b data-es="Producto en caída" data-en="Declining product">Producto en caída</b><span data-es="Pierde ventas cada año y tuvo un golpe en 2025" data-en="Loses sales every year and took a hit in 2025">Pierde ventas cada año y tuvo un golpe en 2025</span></span></label><label class="opc"><input type="radio" name="serie" value="propio"><span><b data-es="Mis datos" data-en="My data">Mis datos</b><span data-es="Pega dos columnas o abre un CSV" data-en="Paste two columns or open a CSV">Pega dos columnas o abre un CSV</span></span></label></div><div id="propios" hidden><label for="pegar" data-es="Mes y venta, una fila por mes (mínimo 36 meses)" data-en="Month and sales, one row per month (at least 36 months)">Mes y venta, una fila por mes (mínimo 36 meses)</label><textarea id="pegar" rows="6" spellcheck="false" autocomplete="off" aria-describedby="estadoDatos" placeholder="2023-01&#9;1250&#10;2023-02&#9;1180&#10;2023-03&#9;1320"></textarea><div class="fila"><button class="btn primary" type="button" id="usar" data-es="Usar estos datos" data-en="Use this data">Usar estos datos</button><label class="btn" for="archivo"><span data-es="Abrir CSV" data-en="Open CSV">Abrir CSV</span></label><input class="sr-only" type="file" id="archivo" accept=".csv,.txt,.tsv" aria-label="Abrir un archivo CSV" data-es-aria="Abrir un archivo CSV" data-en-aria="Open a CSV file"></div><p class="vnote" id="estadoDatos" role="status"></p></div><div class="lee"><p data-es="El cálculo corre en tu navegador: los datos no se envían ni se guardan, y se borran al recargar la página." data-en="The calculation runs in your browser: the data is not sent or stored, and it is erased when you reload the page.">El cálculo corre en tu navegador: los datos no se envían ni se guardan, y se borran al recargar la página.</p></div></article>
 <article class="panel c-8"><div class="cab"><h2 data-es="Historia de ventas" data-en="Sales history">Historia de ventas</h2><div class="fila"><button class="case-more" type="button" id="verHist" data-es="Ver los datos" data-en="View the data">Ver los datos</button></div></div><p class="sub" data-es="Venta mensual" data-en="Monthly sales">Venta mensual</p><div class="col crece"><div class="gr-w" id="gHist" style="--alto:320px"><svg class="gr" role="img" aria-label=""></svg><div class="gr-tip"></div></div><div class="ley"></div></div></article>
 </div></div>
 <footer class="ap-pie"><span data-es="El rango dice cuánto puede fallar el pronóstico: planea con él y no con una sola cifra." data-en="The range shows how far off the forecast can be: plan with it, not with a single figure.">El rango dice cuánto puede fallar el pronóstico: planea con él y no con una sola cifra.</span><span id="vPer"></span></footer>
@@ -801,20 +913,21 @@ d.body.classList.toggle('theme-dark',t!=='light')})(document);
 <div class="modal-back" id="mPrueba"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="prueT"><button class="modal-close" type="button" aria-label="Cerrar" data-es-aria="Cerrar" data-en-aria="Close">✕</button><h2 class="modal-title" id="prueT" tabindex="-1" data-es="Prueba de los métodos" data-en="Testing the methods">Prueba de los métodos</h2><div class="tw alta" tabindex="0" role="group" aria-label="Prueba de los métodos" data-es-aria="Prueba de los métodos" data-en-aria="Testing the methods"><table class="vg densa" id="tPrueba"></table></div></div></div>
 <div class="modal-back pal" id="mPal"><div class="modal" role="dialog" aria-modal="true" aria-label="Buscar" data-es-aria="Buscar" data-en-aria="Search"><input id="palQ" type="text" role="combobox" aria-expanded="false" aria-controls="palL" aria-autocomplete="list" autocomplete="off" spellcheck="false" aria-label="Busca una vista, una acción o un dato" data-es-aria="Busca una vista, una acción o un dato" data-en-aria="Search for a view, an action or a figure"><button class="modal-close" type="button" aria-label="Cerrar" data-es-aria="Cerrar" data-en-aria="Close">✕</button><ul id="palL" role="listbox" aria-label="Resultados" data-es-aria="Resultados" data-en-aria="Results"></ul><p id="palN" role="status" hidden data-es="Nada coincide. Prueba con otra palabra." data-en="Nothing matches. Try another word.">Nada coincide. Prueba con otra palabra.</p></div></div>
 <script id="jdc-app">
-/* JDC aplicación v2 · idioma, tema, menú que se pliega, detalle lateral, buscador (Ctrl K) y vistas. Común a todas las aplicaciones */
+/* JDC aplicación v3 · idioma, tema, menú que se pliega, detalle lateral, buscador (Ctrl K) y vistas. Común a todas las aplicaciones */
 (function(){var D=document,H=D.documentElement,B=D.body,$=function(i){return D.getElementById(i)};
 var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 function l(){return H.lang.slice(0,2)==='en'?'en':'es'}
 function textos(){D.querySelectorAll('[data-es]').forEach(function(e){e.textContent=e.getAttribute('data-'+l())});
 D.querySelectorAll('[data-es-aria]').forEach(function(e){var t=e.getAttribute('data-'+l()+'-aria');e.setAttribute('aria-label',t);if(e.closest('.ap-util')&&!e.closest('.lang-toggle'))e.title=t});pistas()}
 function direccion(){try{var u=new URL(location.href),p=u.searchParams,c=false;[['lang',l()],['theme',B.classList.contains('theme-dark')?'dark':'light']].forEach(function(x){if(p.has(x[0])&&p.get(x[0])!==x[1]){p.set(x[0],x[1]);c=true}});if(c)history.replaceState(history.state,'',u)}catch(e){}}
-function cambio(){textos();direccion();D.dispatchEvent(new Event('jdc:cambio'))}
+function barra(){var m=D.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(B).getPropertyValue('--ink').trim()}
+function cambio(){textos();direccion();barra();D.dispatchEvent(new Event('jdc:cambio'))}
 function idioma(x){H.lang=x;D.querySelectorAll('#langToggle button').forEach(function(b){var on=b.dataset.lang===x;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)});cambio()}
 var q=new URLSearchParams(location.search).get('lang'),g=store.get('jdc-lang');
 /* Enlaces al portafolio: llevan el idioma y el tema vigentes */
 ['pointerdown','focusin','click'].forEach(function(t){D.addEventListener(t,function(ev){var a=ev.target.closest&&ev.target.closest('a[data-int]');if(!a)return;try{var u=new URL(a.href);u.searchParams.set('lang',l());u.searchParams.set('theme',B.classList.contains('theme-dark')?'dark':'light');a.href=u.href}catch(e){}},true)});
 $('langToggle').addEventListener('click',function(e){var b=e.target.closest('button[data-lang]');if(b){store.set('jdc-lang',b.dataset.lang);idioma(b.dataset.lang)}});
-$('tema').addEventListener('click',function(){store.set('jdc-theme',B.classList.toggle('theme-dark')?'dark':'light');cambio()});
+var ct;$('tema').addEventListener('click',function(){B.classList.add('cambia-tema');clearTimeout(ct);ct=setTimeout(function(){B.classList.remove('cambia-tema')},320);store.set('jdc-theme',B.classList.toggle('theme-dark')?'dark':'light');cambio()});
 /* Menú: se pliega a íconos cuando la persona quiere y siempre en pantallas medianas. Plegado, cada ícono dice su nombre al pasar el cursor */
 var pl=$('plegar');
 function pistas(){var si=B.classList.contains('plegado');D.querySelectorAll('.men a,.ap-fin :is(a,button),.ap-busca').forEach(function(a){var x=a.querySelector('span[data-es]');if(si&&x)a.title=x.textContent;else a.removeAttribute('title')})}
@@ -851,22 +964,39 @@ function caber(c){var m=c.querySelector('table'),no=function(){return c.scrollWi
 function cabezas(){D.querySelectorAll('.vista:not([hidden]) .cab').forEach(function(c){var t=c.firstElementChild,f=c.lastElementChild;if(!t||f===t||!f.classList.contains('fila'))return;c.classList.remove('dos');if(f.offsetHeight&&f.offsetTop>=t.offsetTop+t.offsetHeight)c.classList.add('dos')})}
 function tablas(){D.querySelectorAll('.vista:not([hidden]) .tw').forEach(caber)}
 if(window.MutationObserver){var mo=new MutationObserver(function(L){var v=[];L.forEach(function(x){var c=x.target.closest('.tw');if(c&&v.indexOf(c)<0){v.push(c);caber(c)}})});D.querySelectorAll('.vista .tw table').forEach(function(m){mo.observe(m,{childList:true})})}
+/* Lista o tabla más larga que su tarjeta: el borde de abajo se apaga mientras falte por ver */
+function sigue(c){var r=/auto|scroll/.test(getComputedStyle(c).overflowY)&&c.scrollHeight-c.clientHeight>1;c.classList.toggle('sigue-ab',r&&c.scrollHeight-c.clientHeight-c.scrollTop>6);
+/* Una lista larga sin nada que tocar también se recorre con el teclado */
+if(c.matches('.corre')){if(r&&!c.querySelector('a,button,input,select,textarea,[tabindex]'))c.tabIndex=0;else if(c.tabIndex===0)c.removeAttribute('tabindex')}}
+D.addEventListener('scroll',function(e){if(e.target.matches&&e.target.matches('.tw,.corre'))sigue(e.target)},true);
+if(window.ResizeObserver){var rs=new ResizeObserver(function(E){E.forEach(function(x){sigue(x.target.matches('.tw,.corre')?x.target:x.target.parentNode)})});D.querySelectorAll('.vista :is(.tw,.corre)').forEach(function(c){rs.observe(c);if(c.firstElementChild)rs.observe(c.firstElementChild)})}
 addEventListener('resize',function(){cabezas();tablas()});
 /* Vistas: una a la vez, con su título y su pregunta; la dirección la recuerda. Uso: App.vistas(pintar), al final del guion de la aplicación */
 function vistas(pintar){var M=[].slice.call(D.querySelectorAll('#menu a[data-v]')),v=M[0].dataset.v,q=function(x){return M.filter(function(a){return a.dataset.v===x})[0]},an='',tm;
 function nombres(){var a=q(v);$('vTit').textContent=a.getAttribute('data-n-'+l());$('vPreg').textContent=a.getAttribute('data-q-'+l())}
 function dibujar(){cabezas();pintar(v);if([].some.call(D.querySelectorAll('#v-'+v+' .gr-w'),function(c){var b=c.querySelector('svg').viewBox.baseVal;return c.clientWidth&&b&&(Math.abs(b.height-c.clientHeight)>1||Math.abs(b.width-c.clientWidth)>1)}))pintar(v)}
 function poner(x,foco){if(!q(x))return;v=x;D.querySelectorAll('.vista').forEach(function(e){e.hidden=e.id!=='v-'+v});entrar(v);D.querySelectorAll('#menu a[data-v],#mMas a[data-v]').forEach(function(a){if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-if(mas)mas.classList.toggle('act',!D.querySelector('#menu a.fijo[aria-current]'));nombres();dibujar();tablas();if(foco){try{history.replaceState(history.state,'','#vista-'+v)}catch(e){}scrollTo(0,0);$('vTit').focus({preventScroll:true})}}
+if(mas)mas.classList.toggle('act',!D.querySelector('#menu a.fijo[aria-current]'));nombres();dibujar();tablas();if(foco){try{history.replaceState(history.state,'','#vista-'+v)}catch(e){}scrollTo(0,0);$('v-'+v).scrollTop=0;$('vTit').focus({preventScroll:true})}}
 D.addEventListener('click',function(e){var a=e.target.closest('a[data-v]');if(a){e.preventDefault();cerrar(true);poner(a.dataset.v,true)}});
 function dir(){var h=/^#vista-(\w+)$/.exec(location.hash);return h&&q(h[1])?h[1]:''}
 addEventListener('hashchange',function(){var x=dir();if(x&&x!==v)poner(x,true)});
 addEventListener('resize',function(){var z=innerWidth+'x'+innerHeight;if(z===an||innerWidth<861&&z.split('x')[0]===an.split('x')[0])return;an=z;clearTimeout(tm);tm=setTimeout(dibujar,120)});
 D.addEventListener('jdc:cambio',function(){nombres();dibujar()});an=innerWidth+'x'+innerHeight;poner(dir()||v);if(D.fonts&&D.fonts.ready)D.fonts.ready.then(function(){dibujar();tablas()});
+pestanas(dibujar);
 return{ir:function(x){poner(x,true)},cual:function(){return v}}}
+/* Pestañas de tarjetas: cada .tabs reúne tarjetas con data-t-es y data-t-en. En pantallas bajas se ven de a una (clase «uno»); en las altas, todas. «dibujar» vuelve a pintar los gráficos de la vista */
+function pestanas(dibujar){var alta=matchMedia('(min-height:860px)'),muy=matchMedia('(min-height:1040px)'),ancha=matchMedia('(min-width:1181px)'),G=[];function modo(){G.forEach(function(c){c.classList.toggle('uno',ancha.matches&&(c.classList.contains('fija')||!(c.classList.contains('muy')?muy:alta).matches))})}
+D.querySelectorAll('.tabs').forEach(function(c,j){var P=[].slice.call(c.children),b=D.createElement('div'),B_=P.map(function(p,i){var x=D.createElement('button');x.type='button';x.setAttribute('role','tab');x.id='tab-'+j+'-'+i;p.id=p.id||'tabp-'+j+'-'+i;x.setAttribute('aria-controls',p.id);x.setAttribute('data-es',p.getAttribute('data-t-es'));x.setAttribute('data-en',p.getAttribute('data-t-en'));x.textContent=x.getAttribute('data-'+l());return x});
+function ver(i,foco){P.forEach(function(p,k){p.classList.toggle('a',k===i);B_[k].setAttribute('aria-selected',k===i);B_[k].tabIndex=k===i?0:-1});if(foco){B_[i].focus();dibujar();tablas()}}
+b.className='tabs-b';b.setAttribute('role','tablist');b.append.apply(b,B_);c.prepend(b);G.push(c);
+b.addEventListener('click',function(e){var i=B_.indexOf(e.target.closest('button'));if(i>=0)ver(i,true)});
+b.addEventListener('keydown',function(e){var i=B_.indexOf(D.activeElement),n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?P.length-1:-9;if(n>-9){e.preventDefault();ver((n+P.length)%P.length,true)}});ver(0)});modo();[alta,muy,ancha].forEach(function(m){m.addEventListener('change',modo)});if(G.length)dibujar();
+/* Un gráfico cuyo espacio cambió (un texto más largo, otra pestaña) se vuelve a dibujar a su medida */
+if(window.ResizeObserver){var rt,ro=new ResizeObserver(function(E){if(E.some(function(x){var c=x.target,s=c.querySelector('svg'),b=s&&s.viewBox.baseVal;return c.clientWidth&&b&&b.width&&(Math.abs(b.height-c.clientHeight)>1||Math.abs(b.width-c.clientWidth)>1)})){clearTimeout(rt);rt=setTimeout(dibujar,60)}});D.querySelectorAll('.vista .gr-w').forEach(function(c){ro.observe(c)})}}
 /* Ancho real de un rótulo de gráfico (12 px, seminegra), para que ninguno pise a otro */
 var lz;function mide(x){lz=lz||D.createElement('canvas').getContext('2d');lz.font='700 12px '+getComputedStyle(B).fontFamily;return lz.measureText(x).width}
-window.App={mide:mide,abrir:abrir,cerrar:cerrar,idioma:l,vistas:vistas,entrar:entrar,norma:norma};
+barra();
+window.App={mide:mide,pestanas:pestanas,abrir:abrir,cerrar:cerrar,idioma:l,vistas:vistas,entrar:entrar,norma:norma};
 idioma(q==='es'||q==='en'?q:g==='es'||g==='en'?g:/^en\b/i.test(navigator.language||'')?'en':'es')})();
 </script>
 <script id="simulador">
